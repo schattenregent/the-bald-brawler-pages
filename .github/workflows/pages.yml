@@ -81,6 +81,9 @@ jobs:
           grep -Fq "$pck_name" <<<"$pages_html"
           grep -Fq "$wasm_name" <<<"$pages_html"
 
+          chmod +x tools/check_asset_cors.sh
+          ./tools/check_asset_cors.sh "$pages" "/$pck_name" "/$wasm_name"
+
           pck_headers="$(head_retry "$pages/$pck_name")"
           wasm_headers="$(head_retry "$pages/$wasm_name")"
           grep -Eq '^HTTP/[0-9.]+ 200' <<<"$pck_headers"
@@ -94,6 +97,7 @@ jobs:
 
           [[ "$manus_pck" == "/manus-storage/public/game/sha256/${pck_hash}.pck" ]]
           [[ "$manus_wasm" == "/manus-storage/public/game/sha256/${wasm_hash}.wasm" ]]
+          ./tools/check_asset_cors.sh "$MANUS_URL" "$manus_pck" "$manus_wasm"
           manus_pck_headers="$(head_retry "$MANUS_URL$manus_pck")"
           manus_wasm_headers="$(head_retry "$MANUS_URL$manus_wasm")"
           grep -Eq '^HTTP/[0-9.]+ 200' <<<"$manus_pck_headers"
