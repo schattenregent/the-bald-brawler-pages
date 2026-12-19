@@ -89,11 +89,11 @@ jobs:
 
           echo "Checking Manus Release: $MANUS_URL"
           manus_html="$(fetch_retry "$MANUS_URL/")"
-          manus_pck="$(grep -oE '/manus-storage/game/sha256/[0-9a-f]{64}\.pck' <<<"$manus_html" | sort -u)"
-          manus_wasm="$(grep -oE '/manus-storage/game/sha256/[0-9a-f]{64}\.wasm' <<<"$manus_html" | sort -u)"
+          manus_pck="$(grep -oE '/manus-storage/public/game/sha256/[0-9a-f]{64}\.pck' <<<"$manus_html" | sort -u)"
+          manus_wasm="$(grep -oE '/manus-storage/public/game/sha256/[0-9a-f]{64}\.wasm' <<<"$manus_html" | sort -u)"
 
-          [[ "$manus_pck" == "/manus-storage/game/sha256/${pck_hash}.pck" ]]
-          [[ "$manus_wasm" == "/manus-storage/game/sha256/${wasm_hash}.wasm" ]]
+          [[ "$manus_pck" == "/manus-storage/public/game/sha256/${pck_hash}.pck" ]]
+          [[ "$manus_wasm" == "/manus-storage/public/game/sha256/${wasm_hash}.wasm" ]]
           manus_pck_headers="$(head_retry "$MANUS_URL$manus_pck")"
           manus_wasm_headers="$(head_retry "$MANUS_URL$manus_wasm")"
           grep -Eq '^HTTP/[0-9.]+ 200' <<<"$manus_pck_headers"
