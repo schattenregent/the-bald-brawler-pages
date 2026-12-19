@@ -1,0 +1,26 @@
+{
+  "name": "The Bald Brawler",
+  "short_name": "Bald Brawler",
+  "lang": "de-DE",
+  "description": "Retro-Arcade-Boxkampf im 80er-VHS-Stil.",
+  "start_url": "./?installed=1",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#081332",
+  "theme_color": "#fce83c",
+  "icons": [
+    {
+      "src": "./share/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./share/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#fce83c">
   <meta name="color-scheme" content="dark">
   <link rel="manifest" href="./site.webmanifest">
-  <link rel="icon" type="image/png" sizes="64x64" href="/share/favicon.png">
-  <link rel="apple-touch-icon" href="/share/favicon.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="./share/favicon.png">
+  <link rel="apple-touch-icon" href="./share/favicon.png">
   <meta name="manus-game-loading-screen" content="1">
   <title>The Bald Brawler</title>
   <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
@@ -79,8 +79,19 @@ Source SHA-256: 38f4c5f927f746b3dfa4c3a5d7edf0b7a3e828e27438418fa54f9e1565289412
     </div>
   </section>
   <script>
+(() => {
+  const assets = {"index.wasm": "game-fc74679e3b97.wasm", "index.pck": "game-554be2cb77e6.pck"};
+  const originalFetch = window.fetch.bind(window);
+  window.fetch = (input, init) => {
+    const url = typeof input === 'string' ? input : input instanceof URL ? input.href : (input && input.url) || '';
+    const name = url.split('?')[0].split('/').pop();
+    return assets[name] ? originalFetch(new URL(assets[name], document.baseURI), init) : originalFetch(input, init);
+  };
+})();
+</script>
+<script>
     (() => {
-      const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck": 48247960,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+      const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":66551664,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
       config.ensureCrossOriginIsolationHeaders = false;
       const threads = false;
       const canvas = document.getElementById('canvas');
@@ -89,76 +100,100 @@ Source SHA-256: 38f4c5f927f746b3dfa4c3a5d7edf0b7a3e828e27438418fa54f9e1565289412
       const progress = document.getElementById('loading-progress');
       const notice = document.getElementById('loading-notice');
       const retry = document.getElementById('loading-retry');
-      // Keep Godot's canvas as the single trusted input target. This matters in
-      // embedded previews where pointer/keyboard events can land on body or on
-      // the loader shell instead of the WebAssembly canvas.
+      // Godot owns mouse/touch/keyboard translation and coordinate scaling.
+      // Preserve trusted events: do not clone them, consume them, or forward
+      // loader/button clicks into the game. Focus only the actual canvas.
       const installCanvasInputBridge = () => {
         canvas.tabIndex = 0;
         canvas.style.pointerEvents = 'auto';
-        const forwarded = Symbol('manusCanvasForwarded');
         const focusCanvas = () => canvas.focus({ preventScroll: true });
-        const forwardPointer = (event) => {
-          if (event[forwarded]) return;
-          if (event.target === canvas) {
-            focusCanvas();
-            return;
-          }
-          focusCanvas();
-          const init = {
-            bubbles: true, cancelable: true, composed: true,
-            pointerId: event.pointerId || 1,
-            pointerType: event.pointerType || 'mouse',
-            isPrimary: event.isPrimary !== false,
-            clientX: event.clientX, clientY: event.clientY,
-            button: event.button, buttons: event.buttons,
-            ctrlKey: event.ctrlKey, shiftKey: event.shiftKey,
-            altKey: event.altKey, metaKey: event.metaKey
-          };
-          const EventType = event.type.startsWith('pointer') ? PointerEvent : MouseEvent;
-          const clone = new EventType(event.type, init);
-          Object.defineProperty(clone, forwarded, { value: true });
-          canvas.dispatchEvent(clone);
-        };
-        for (const type of ['pointerdown', 'pointerup', 'pointermove', 'click', 'mousedown', 'mouseup']) {
-          window.addEventListener(type, forwardPointer, true);
-        }
-        window.addEventListener('keydown', (event) => {
-          if (event[forwarded]) return;
-          if (event.target === canvas) {
-            focusCanvas();
-            return;
-          }
-          if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
-          focusCanvas();
-          const clone = new KeyboardEvent('keydown', {
-            bubbles: true, cancelable: true, composed: true,
-            key: event.key, code: event.code, location: event.location,
-            repeat: event.repeat, ctrlKey: event.ctrlKey,
-            shiftKey: event.shiftKey, altKey: event.altKey, metaKey: event.metaKey
-          });
-          Object.defineProperty(clone, forwarded, { value: true });
-          canvas.dispatchEvent(clone);
-        }, true);
-        window.addEventListener('keyup', (event) => {
-          if (event[forwarded]) return;
-          if (event.target === canvas) {
-            focusCanvas();
-            return;
-          }
-          if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
-          const clone = new KeyboardEvent('keyup', {
-            bubbles: true, cancelable: true, composed: true,
-            key: event.key, code: event.code, location: event.location,
-            repeat: event.repeat, ctrlKey: event.ctrlKey,
-            shiftKey: event.shiftKey, altKey: event.altKey, metaKey: event.metaKey
-          });
-          Object.defineProperty(clone, forwarded, { value: true });
-          canvas.dispatchEvent(clone);
-        }, true);
-        window.addEventListener('load', focusCanvas, { once: true });
-        window.setTimeout(focusCanvas, 0);
+        canvas.addEventListener('pointerdown', focusCanvas, { capture: true });
+        canvas.addEventListener('mousedown', focusCanvas, { capture: true });
       };
       installCanvasInputBridge();
+      // Restored browser profiles can contain JSON-serialized Uint8Arrays.
+      // IDBFS rejects those objects in writeFile() and sets Emscripten ABORT,
+      // leaving a rendered first frame with a stopped game loop. Rehydrate
+      // valid byte sequences BEFORE the engine mounts IDBFS; never clear saves.
+      const decodeStoredBytes = (contents) => {
+        if (contents instanceof Uint8Array) return contents;
+        if (contents instanceof ArrayBuffer) return new Uint8Array(contents);
+        // IDBFS also writes Int8Array views; keep their raw bytes, not signs.
+        if (ArrayBuffer.isView(contents)) return new Uint8Array(contents.buffer, contents.byteOffset, contents.byteLength);
+        if (!contents || typeof contents !== 'object') return null;
+        const keys = Object.keys(contents);
+        const bytes = new Uint8Array(keys.length);
+        for (let i = 0; i < keys.length; i++) {
+          if (!Object.prototype.hasOwnProperty.call(contents, String(i))) return null;
+          const value = contents[i];
+          if (!Number.isInteger(value) || value < -128 || value > 255) return null;
+          bytes[i] = value;
+        }
+        return bytes;
+      };
+      const decodeStoredTimestamp = (timestamp) => {
+        if (timestamp instanceof Date) return Number.isFinite(timestamp.getTime()) ? timestamp : null;
+        if (typeof timestamp !== 'number' && typeof timestamp !== 'string') return null;
+        if (typeof timestamp === 'string' && !/^\d{4}-\d{2}-\d{2}T/.test(timestamp)) return null;
+        const date = new Date(timestamp);
+        return Number.isFinite(date.getTime()) ? date : null;
+      };
+      const restorePersistentFileBytes = async () => {
+        if (!window.indexedDB) return;
+        const paths = config.persistentPaths || ['/userfs'];
+        for (const path of paths) {
+          const db = await new Promise((resolve, reject) => {
+            const request = indexedDB.open(path);
+            // No existing database: leave creation/versioning to IDBFS.
+            request.onupgradeneeded = () => request.transaction.abort();
+            request.onsuccess = () => resolve(request.result);
+            request.onerror = () => request.error?.name === 'AbortError' ? resolve(null) : reject(request.error);
+          });
+          if (!db) continue;
+          try {
+            if (!db.objectStoreNames.contains('FILE_DATA')) continue;
+            await new Promise((resolve, reject) => {
+              const transaction = db.transaction('FILE_DATA', 'readwrite');
+              const request = transaction.objectStore('FILE_DATA').openCursor();
+              let invalid = false;
+              request.onsuccess = () => {
+                const cursor = request.result;
+                if (!cursor) return;
+                const entry = cursor.value;
+                // IDBFS reconciliation requires Date.getTime() for directories
+                // and files alike. Preserve the original instant exactly.
+                const timestamp = decodeStoredTimestamp(entry?.timestamp);
+                if (timestamp === null) {
+                  invalid = true;
+                  transaction.abort();
+                  return;
+                }
+                let contents = entry.contents;
+                if ((entry.mode & 0xf000) === 0x8000) {
+                  const bytes = decodeStoredBytes(entry.contents);
+                  if (bytes === null) {
+                    invalid = true;
+                    transaction.abort();
+                    return;
+                  }
+                  contents = bytes;
+                }
+                if (timestamp !== entry.timestamp || contents !== entry.contents) {
+                  const repaired = { ...entry, timestamp };
+                  if ((entry.mode & 0xf000) === 0x8000) repaired.contents = contents;
+                  cursor.update(repaired);
+                }
+                cursor.continue();
+              };
+              transaction.oncomplete = () => resolve();
+              transaction.onabort = () => reject(invalid ? new Error('Invalid persistent file metadata; stored files left intact') : transaction.error);
+              transaction.onerror = () => reject(transaction.error);
+            });
+          } finally {
+            db.close();
+          }
+        }
+      };
       document.getElementById('game-title').textContent = 'THE BALD BRAWLER';
       // No saved game preference is visible here: follow the browser's preferred language.
       const zh = false;
@@ -268,10 +303,11 @@ Source SHA-256: 38f4c5f927f746b3dfa4c3a5d7edf0b7a3e828e27438418fa54f9e1565289412
 	          // storage/proxy mappings. Manus Preview serves the generated
 	          // index.* files directly, so do not rewrite those requests there.
 	          const publicBootAssets = {};
-	          if (!window.location.pathname.includes('/__manus__/game-preview/')) {
+	          const manusHost = /(^|\.)manus\.game$|(^|\.)manus\.computer$/i.test(window.location.hostname);
+	          if (!manusHost && !window.location.pathname.includes('/__manus__/game-preview/')) {
 	            Object.assign(publicBootAssets, {
-	              'index.wasm': 'game-fc74679e3b97.wasm',
-	              'index.pck': 'game-c47b1ffec029.pck'
+	              'index.wasm': 'game.wasm',
+	              'index.pck': 'game.pck'
 	            });
 	          }
           const generatedFetch = window.fetch.bind(window);
@@ -282,6 +318,7 @@ Source SHA-256: 38f4c5f927f746b3dfa4c3a5d7edf0b7a3e828e27438418fa54f9e1565289412
           };
 	          const missing = Engine.getMissingFeatures({ threads });
           if (missing.length) throw new Error(`Missing browser features: ${missing.join(', ')}`);
+          await restorePersistentFileBytes();
           const engine = new Engine({ ...config, canvas });
           await engine.startGame({ onProgress });
           if (failed) return;
