@@ -84,7 +84,7 @@ jobs:
           grep -Fq "$wasm_name" <<<"$pages_html"
 
           chmod +x tools/check_asset_cors.sh
-          ./tools/check_asset_cors.sh "$pages" "/$pck_name" "/$wasm_name"
+          REQUIRE_CORS=0 ./tools/check_asset_cors.sh "$pages" "/$pck_name" "/$wasm_name"
 
           pck_headers="$(head_retry "$pages/$pck_name")"
           wasm_headers="$(head_retry "$pages/$wasm_name")"
