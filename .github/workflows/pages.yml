@@ -43,6 +43,8 @@ jobs:
       PAGES_URL: ${{ needs.deploy.outputs.page_url }}
       MANUS_URL: https://baldbrawlpub-zduaykdy.manus.game
     steps:
+      - name: Checkout smoke-test helpers
+        uses: actions/checkout@v4
       - name: Check published binaries and cross-deployment hashes
         shell: bash
         run: |
