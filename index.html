@@ -80,7 +80,7 @@ Source SHA-256: 38f4c5f927f746b3dfa4c3a5d7edf0b7a3e828e27438418fa54f9e1565289412
   </section>
   <script>
 (() => {
-  const assets = {"index.wasm": "game-fc74679e3b97.wasm", "index.pck": "game-554be2cb77e6.pck", "game.pck": "game-554be2cb77e6.pck", "game.wasm": "game-fc74679e3b97.wasm"};
+  const assets = {"index.wasm": "game-fc74679e3b97.wasm", "index.pck": "game-79454bc10deb.pck", "game.pck": "game-79454bc10deb.pck", "game.wasm": "game-fc74679e3b97.wasm"};
   const originalFetch = window.fetch.bind(window);
   window.fetch = (input, init) => {
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : (input && input.url) || '';
@@ -304,7 +304,8 @@ Source SHA-256: 38f4c5f927f746b3dfa4c3a5d7edf0b7a3e828e27438418fa54f9e1565289412
 	          // index.* files directly, so do not rewrite those requests there.
 	          const publicBootAssets = {};
 	          const manusHost = /(^|\.)manus\.game$|(^|\.)manus\.computer$/i.test(window.location.hostname);
-	          if (!manusHost && !window.location.pathname.includes('/__manus__/game-preview/')) {
+	          const versionPreview = window.location.pathname.includes('/__manus__/game-preview/');
+	          if (!manusHost && !versionPreview) {
 	            Object.assign(publicBootAssets, {
 	              'index.wasm': 'game.wasm',
 	              'index.pck': 'game.pck'
