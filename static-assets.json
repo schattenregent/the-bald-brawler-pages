@@ -1,17 +1,17 @@
 {
   "schema": 1,
   "mode": "external-static-same-origin",
-  "version": "fc74679e3b97-44e045160eb0",
+  "version": "fc74679e3b97-03fe66dae6d4",
   "files": {
     "game-fc74679e3b97.wasm": {
       "bytes": 39514754,
       "contentType": "application/wasm",
       "sha256": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
     },
-    "game-44e045160eb0.pck": {
-      "bytes": 66551664,
+    "game-03fe66dae6d4.pck": {
+      "bytes": 49466916,
       "contentType": "application/octet-stream",
-      "sha256": "sha256:44e045160eb0038d805535c040c8216a0d296bd8c1d5c22ac34e94526d87fbe9"
+      "sha256": "sha256:03fe66dae6d4696f8c5b9becf8eeb5fc5c75837957b68cd51c3a9e8a16998803"
     }
   }
 }
