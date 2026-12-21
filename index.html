@@ -80,7 +80,7 @@ Source SHA-256: 38f4c5f927f746b3dfa4c3a5d7edf0b7a3e828e27438418fa54f9e1565289412
   </section>
   <script>
 (() => {
-  const assets = {"index.wasm": "game-fc74679e3b97.wasm", "index.pck": "game-710a780df6c9.pck", "game.pck": "game-710a780df6c9.pck", "game.wasm": "game-fc74679e3b97.wasm"};
+  const assets = {"index.wasm": "game-fc74679e3b97.wasm", "index.pck": "game-44e045160eb0.pck", "game.pck": "game-44e045160eb0.pck", "game.wasm": "game-fc74679e3b97.wasm"};
   const originalFetch = window.fetch.bind(window);
   window.fetch = (input, init) => {
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : (input && input.url) || '';
@@ -295,6 +295,55 @@ Source SHA-256: 38f4c5f927f746b3dfa4c3a5d7edf0b7a3e828e27438418fa54f9e1565289412
           ? (zh ? '正在启动游戏…' : 'Spiel startet…')
           : `${Math.floor(current / total * 100)}%`;
       };
+      // preview-asset-handoff:start
+      const createPreviewAssetFetch = (fetchAsset, baseURL, fileSizes, report = () => {}) => {
+        const base = new URL(baseURL);
+        const directory = new URL('.', base).pathname;
+        const currentPreview = /^\/__manus__\/game-preview\/[a-f0-9]{64}\/$/.test(directory);
+        const terminalFailures = new Map();
+        return async (input, init) => {
+          const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url, base);
+          const name = url.pathname.slice(directory.length);
+          const method = (init?.method || (input instanceof Request ? input.method : 'GET')).toUpperCase();
+          const headers = new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined));
+          if (!currentPreview || url.origin !== base.origin || !url.pathname.startsWith(directory) ||
+              !['index.wasm', 'index.pck'].includes(name) || method !== 'GET' || headers.has('Range')) {
+            return fetchAsset(input, init);
+          }
+          if (terminalFailures.has(url.href)) throw terminalFailures.get(url.href);
+          const signal = init?.signal ?? (input instanceof Request ? input.signal : undefined);
+          try {
+            signal?.throwIfAborted();
+            const response = await fetchAsset(input, init);
+            const mime = name.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream';
+            if (response.status !== 200 || (response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase() !== mime ||
+                (response.url && response.url !== url.href)) {
+              await response.body?.cancel().catch(() => {});
+              throw new Error(`Preview asset unavailable: ${name}`);
+            }
+            // Only Preview buffers: finish the native response before Godot wraps
+            // its stream. Keep public Manus/Pages downloads streaming unchanged.
+            const bytes = await response.arrayBuffer();
+            signal?.throwIfAborted();
+            const expected = fileSizes?.[name];
+            if (!Number.isSafeInteger(expected) || expected <= 0 || bytes.byteLength !== expected) {
+              throw new Error(`Preview asset size mismatch: ${name}`);
+            }
+            const decodedHeaders = new Headers(response.headers);
+            decodedHeaders.delete('Content-Encoding');
+            decodedHeaders.delete('Content-Range');
+            decodedHeaders.set('Content-Length', String(bytes.byteLength));
+            report(name, bytes.byteLength);
+            return new Response(bytes, { status: 200, headers: decodedHeaders });
+          } catch (error) {
+            // Godot may retry rejected preloads. Never repeat a failed download
+            // during this boot; the existing Retry button starts a fresh boot.
+            terminalFailures.set(url.href, error);
+            throw error;
+          }
+        };
+      };
+      // preview-asset-handoff:end
       const start = async () => {
         if (failed) return;
         try {
@@ -307,6 +356,10 @@ Source SHA-256: 38f4c5f927f746b3dfa4c3a5d7edf0b7a3e828e27438418fa54f9e1565289412
 	          const versionPreview = window.location.pathname.includes('/__manus__/game-preview/');
 	          let releaseAssetFetch = null;
 	          const generatedFetch = window.fetch.bind(window);
+              const previewAssetFetch = versionPreview
+                ? createPreviewAssetFetch(generatedFetch, document.baseURI, config.fileSizes,
+                    (name, bytes) => console.info(`[preview-assets] ${name} complete ${bytes} bytes`))
+                : null;
 	          if (!manusHost && !versionPreview) {
 	            Object.assign(publicBootAssets, {
 	              'index.wasm': 'game.wasm',
@@ -315,6 +368,7 @@ Source SHA-256: 38f4c5f927f746b3dfa4c3a5d7edf0b7a3e828e27438418fa54f9e1565289412
 	          }
           window.fetch = (input, init) => {
             if (releaseAssetFetch) return releaseAssetFetch(input, init);
+            if (previewAssetFetch) return previewAssetFetch(input, init);
             const url = typeof input === 'string' ? input : input instanceof URL ? input.href : (input && input.url) || '';
             const name = url.split('?')[0].split('/').pop();
             return publicBootAssets[name] ? generatedFetch(publicBootAssets[name], init) : generatedFetch(input, init);

@@ -4,7 +4,7 @@
   "engineVersion": "4.7.2.stable.official.ed1daf0bf",
   "inputs": {
     "objectFormat": "sha1",
-    "tree": "15ac30489da848f29cab63e5b711b92a30e927bc",
+    "tree": "b4d7597140a8d6ff3356e54db6e3104a9bedfaba",
     "entries": [
       {
         "path": ".gitignore",
@@ -5587,7 +5587,7 @@
         "path": "tools/check_browser_startup.py",
         "type": "file",
         "mode": "100644",
-        "object": "820719779f42929128cc44fac1e5e13d87f7a9d6"
+        "object": "b31c5c78c804991e9e427b4dda2f49cb978b3279"
       },
       {
         "path": "tools/check_release_delivery.py",
@@ -5866,6 +5866,12 @@
         "object": "506530dac338a82fa764b0780ebc6ab3ddc38695"
       },
       {
+        "path": "tools/test_preview_asset_handoff.mjs",
+        "type": "file",
+        "mode": "100644",
+        "object": "18004ff09a698ba20522020c010b46e9495ffa55"
+      },
+      {
         "path": "tools/test_release_asset_routing.mjs",
         "type": "file",
         "mode": "100644",
@@ -6031,7 +6037,7 @@
         "path": "web/loading.html",
         "type": "file",
         "mode": "100644",
-        "object": "03116015375a21b7c09356563d6852b27205ee9c"
+        "object": "3d957eccf232bba59df90678f4cb040f708a0b12"
       },
       {
         "path": "web/site.webmanifest",
@@ -6042,7 +6048,7 @@
     ]
   },
   "build": {
-    "snapshotId": "sha256:647e253bb217bd1eeff023f3443e5a728c2436a2a0c460fc5762ef162d92447d",
+    "snapshotId": "sha256:43c8a311ac9ad979306676f46e2df553ba8bbfb23f371485a17b8b566d1f548d",
     "toolchain": {
       "engineVersion": "4.7.2.stable.official.ed1daf0bf",
       "engineDigest": "sha256:3fcb80f4fe794e3859360eb641d8c41d8ffe2c2e54ba1981e55a76851d5ed1f4",
@@ -6055,21 +6061,21 @@
     "profile": "release",
     "export": {
       "profile": "release",
-      "snapshotId": "sha256:647e253bb217bd1eeff023f3443e5a728c2436a2a0c460fc5762ef162d92447d",
+      "snapshotId": "sha256:43c8a311ac9ad979306676f46e2df553ba8bbfb23f371485a17b8b566d1f548d",
       "files": {
         "THIRD_PARTY_NOTICES.txt": "sha256:c729a77bf07eb9745b2d89c3ce4ead3357438366f41743d2755ae35f98509cf9",
         "index.apple-touch-icon.png": "sha256:e1b9a8ca8b89fd249f0a6ec6fb85faaff8624752c4c626962c3961f0d424e526",
         "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
         "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-        "index.html": "sha256:225d7e057275d38c5d6ec37758d57a5e91d536f9f94dd6f2bdd812ed05766765",
+        "index.html": "sha256:fae25d08152ffd585faa67f2d13de323575e2edf056786563da6a5df4c4b87bc",
         "index.icon.png": "sha256:86108d23c835f0a6983ad3161f615b255176422a03ec2ecdea6270dadd9022ee",
         "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
-        "index.pck": "sha256:710a780df6c95fcba65fc4d30149112e8bdf8adacf26a5940f3bf0ea0527df99",
+        "index.pck": "sha256:44e045160eb0038d805535c040c8216a0d296bd8c1d5c22ac34e94526d87fbe9",
         "index.png": "sha256:5743a648b82437e0e60db5e4aa08103cea96b01e110961082223c0e7fa819ebf",
         "index.wasm": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
         "open-source-licenses.html": "sha256:9215f5fdd50039a9b6f3d8f0271cbc21bbdf64b917fb118dd29c8a16b9974e00"
       },
-      "digest": "sha256:217626f0d1bba9c0758f097a993c2afb226a7f3df8feeb4ae58b36e5836a844d"
+      "digest": "sha256:26426db95fede0998faf767a6cd016988c6a8a550193bae97469065f1f75c1ae"
     }
   },
   "artifacts": {
@@ -6078,8 +6084,8 @@
       "sha256": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
     },
     "pck": {
-      "path": "/manus-storage/public/game/sha256/710a780df6c95fcba65fc4d30149112e8bdf8adacf26a5940f3bf0ea0527df99.pck",
-      "sha256": "sha256:710a780df6c95fcba65fc4d30149112e8bdf8adacf26a5940f3bf0ea0527df99"
+      "path": "/manus-storage/public/game/sha256/44e045160eb0038d805535c040c8216a0d296bd8c1d5c22ac34e94526d87fbe9.pck",
+      "sha256": "sha256:44e045160eb0038d805535c040c8216a0d296bd8c1d5c22ac34e94526d87fbe9"
     }
   },
   "files": {
@@ -6088,7 +6094,7 @@
     "index.apple-touch-icon.png": "sha256:e1b9a8ca8b89fd249f0a6ec6fb85faaff8624752c4c626962c3961f0d424e526",
     "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
     "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-    "index.html": "sha256:47e40bd3d888beb028165fc09e54c4b0153ac04de45b11ec9372c4257f365ad3",
+    "index.html": "sha256:1df701e965a0926004a713637025b5d35e89a30e45be757a5a5d314e106b4d76",
     "index.icon.png": "sha256:86108d23c835f0a6983ad3161f615b255176422a03ec2ecdea6270dadd9022ee",
     "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
     "index.png": "sha256:5743a648b82437e0e60db5e4aa08103cea96b01e110961082223c0e7fa819ebf",

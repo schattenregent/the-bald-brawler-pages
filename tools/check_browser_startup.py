@@ -17,9 +17,11 @@ from playwright.sync_api import sync_playwright
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--url', required=True)
 parser.add_argument('--output', type=Path, required=True)
+parser.add_argument('--trace-network', action='store_true', help='Request-IDs, Bytes, Initiatoren und tatsächliche Transferabschlüsse protokollieren')
 args = parser.parse_args()
 args.output.mkdir(parents=True, exist_ok=True)
 rows, failures, errors = [], [], []
+network_requests, navigations = {}, []
 started = time.monotonic()
 with sync_playwright() as playwright:
     launch = {'headless': True, 'args': ['--mute-audio']}
@@ -36,6 +38,37 @@ with sync_playwright() as playwright:
     def critical(url):
         path = urlsplit(url).path
         return path.endswith(('.pck', '.wasm')) or '/api/game-assets/' in path
+    if args.trace_network:
+        cdp = context.new_cdp_session(page)
+        cdp.send('Network.enable')
+        def request_sent(event):
+            if critical(event['request']['url']):
+                network_requests[event['requestId']] = {
+                    'requestId': event['requestId'], 'path': urlsplit(event['request']['url']).path,
+                    'timestamp': event['timestamp'], 'wallTime': event['wallTime'],
+                    'initiator': event.get('initiator'), 'receivedBytes': 0, 'encodedReceivedBytes': 0,
+                }
+        def network_response(event):
+            if event['requestId'] in network_requests:
+                res = event['response']
+                network_requests[event['requestId']].update(status=res['status'], headers={
+                    key: value for key, value in res['headers'].items()
+                    if key.lower() in ['content-length', 'content-type', 'content-encoding', 'cache-control']
+                })
+        def network_data(event):
+            if event['requestId'] in network_requests:
+                row = network_requests[event['requestId']]
+                row['receivedBytes'] += event['dataLength']
+                row['encodedReceivedBytes'] += event['encodedDataLength']
+        def terminal(event, outcome):
+            if event['requestId'] in network_requests:
+                network_requests[event['requestId']][outcome] = event
+        cdp.on('Network.requestWillBeSent', request_sent)
+        cdp.on('Network.responseReceived', network_response)
+        cdp.on('Network.dataReceived', network_data)
+        cdp.on('Network.loadingFinished', lambda event: terminal(event, 'finished'))
+        cdp.on('Network.loadingFailed', lambda event: terminal(event, 'failed'))
+        page.on('framenavigated', lambda frame: navigations.append(frame.url) if frame == page.main_frame else None)
     def response(res):
         if critical(res.url):
             rows.append({'path': urlsplit(res.url).path, 'status': res.status,
@@ -53,6 +86,8 @@ with sync_playwright() as playwright:
         assert len(rows) >= 2 and all(row['status'] == 200 for row in rows), f'Boot-Antworten ungültig: {rows}'
         assert not failures, f'Boot-Downloads abgebrochen: {failures}'
         assert not errors, f'Browser-JavaScriptfehler: {errors}'
+        if args.trace_network:
+            assert len(network_requests) >= 2 and all(row.get('finished') and not row.get('failed') for row in network_requests.values()), f'Transferabschlüsse fehlen: {network_requests}'
         page.locator('#canvas').focus()
         page.wait_for_timeout(300)
         page.screenshot(path=str(args.output / '01-opening.png'))
@@ -72,6 +107,7 @@ with sync_playwright() as playwright:
         assert not failures and not errors, f'Browserfehler nach Eingaben: {failures}, {errors}'
         result = {'ok': True, 'engineStarted': True, 'seconds': round(time.monotonic() - started, 3),
                   'assets': rows, 'failures': failures, 'pageErrors': errors,
+                  'networkTrace': list(network_requests.values()), 'mainFrameNavigations': navigations,
                   'inputActionsPerformed': ['Escape', 'Enter', 'Enter', 'j', 'k', 'ArrowLeft', 'j', 'k', 'ArrowRight'],
                   'gameplayStateAcceptance': 'screenshot review required',
                   'screenshots': {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in args.output.glob('*.png')}}
@@ -79,7 +115,8 @@ with sync_playwright() as playwright:
         print(json.dumps(result, indent=2), flush=True)
     except Exception:
         page.screenshot(path=str(args.output / 'failure.png'))
-        (args.output / 'failure.json').write_text(json.dumps({'assets': rows, 'failures': failures, 'errors': errors}, indent=2) + '\n')
+        (args.output / 'failure.json').write_text(json.dumps({'assets': rows, 'failures': failures, 'errors': errors,
+            'networkTrace': list(network_requests.values()), 'mainFrameNavigations': navigations}, indent=2) + '\n')
         raise
     finally:
         browser.close()
