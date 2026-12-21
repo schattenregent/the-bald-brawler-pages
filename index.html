@@ -80,7 +80,7 @@ Source SHA-256: 38f4c5f927f746b3dfa4c3a5d7edf0b7a3e828e27438418fa54f9e1565289412
   </section>
   <script>
 (() => {
-  const assets = {"index.wasm": "game-fc74679e3b97.wasm", "index.pck": "game-4d8790b23e7b.pck", "game.pck": "game-4d8790b23e7b.pck", "game.wasm": "game-fc74679e3b97.wasm"};
+  const assets = {"index.wasm": "game-fc74679e3b97.wasm", "index.pck": "game-710a780df6c9.pck", "game.pck": "game-710a780df6c9.pck", "game.wasm": "game-fc74679e3b97.wasm"};
   const originalFetch = window.fetch.bind(window);
   window.fetch = (input, init) => {
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : (input && input.url) || '';
@@ -305,15 +305,17 @@ Source SHA-256: 38f4c5f927f746b3dfa4c3a5d7edf0b7a3e828e27438418fa54f9e1565289412
 	          const publicBootAssets = {};
 	          const manusHost = /(^|\.)manus\.game$|(^|\.)manus\.computer$/i.test(window.location.hostname);
 	          const versionPreview = window.location.pathname.includes('/__manus__/game-preview/');
+	          let releaseAssetFetch = null;
+	          const generatedFetch = window.fetch.bind(window);
 	          if (!manusHost && !versionPreview) {
 	            Object.assign(publicBootAssets, {
 	              'index.wasm': 'game.wasm',
 	              'index.pck': 'game.pck'
 	            });
 	          }
-          const generatedFetch = window.fetch.bind(window);
           window.fetch = (input, init) => {
-            const url = typeof input === 'string' ? input : (input && input.url) || '';
+            if (releaseAssetFetch) return releaseAssetFetch(input, init);
+            const url = typeof input === 'string' ? input : input instanceof URL ? input.href : (input && input.url) || '';
             const name = url.split('?')[0].split('/').pop();
             return publicBootAssets[name] ? generatedFetch(publicBootAssets[name], init) : generatedFetch(input, init);
           };

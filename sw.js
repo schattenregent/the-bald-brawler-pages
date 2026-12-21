@@ -1,4 +1,4 @@
-const CACHE = "bald-brawler-runtime-fc74679e3b97-4d8790b23e7b";
+const CACHE = "bald-brawler-runtime-fc74679e3b97-710a780df6c9";
 const VERSIONED_BINARY = /^game-[a-f0-9]+\.(wasm|pck)$/;
 self.addEventListener('install', (event) => {
   event.waitUntil(self.skipWaiting());
