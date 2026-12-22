@@ -1,6 +1,6 @@
 /* Authored Pages adapter input; never used by the native Manus loader. */
 const CACHE = "bald-brawler-binaries-v1:" + self.registration.scope;
-const ACTIVE_BINARIES = ["game-fc74679e3b97.wasm", "game-3479f5fbeb28.pck"];
+const ACTIVE_BINARIES = ["game-fc74679e3b97.wasm", "game-f7be9a78f251.pck"];
 const ACTIVE_URLS = new Set(ACTIVE_BINARIES.map(name => new URL(name, self.registration.scope).href));
 const VERSIONED_BINARY = /^game-[a-f0-9]{12}\.(wasm|pck)$/;
 
