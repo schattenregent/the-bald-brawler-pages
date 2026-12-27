@@ -4,7 +4,7 @@
   "engineVersion": "4.7.2.stable.official.ed1daf0bf",
   "inputs": {
     "objectFormat": "sha1",
-    "tree": "e481d0e1206c3ee8184d631d49f4907dfea48d26",
+    "tree": "bd18d4d165d93c52d82ec5a9cadf7b748f2de2b2",
     "entries": [
       {
         "path": ".gitignore",
@@ -34,13 +34,13 @@
         "path": "TODO.md",
         "type": "file",
         "mode": "100644",
-        "object": "5df617b5bb54188ef66297143c622740b4f67ea7"
+        "object": "1aec3ddeac93554423b4975f0e41fd4ea7974334"
       },
       {
         "path": "assets.lock.json",
         "type": "file",
         "mode": "100644",
-        "object": "b56d31ed31d0c1852af1e173d619ec5d37e1c34b"
+        "object": "abc9d3a0b1ef005e215725628392eec7b86d6f1a"
       },
       {
         "path": "assets/audio/announcer_tko.wav",
@@ -272,6 +272,17 @@
         "type": "file",
         "mode": "100644",
         "object": "e38b027e6f31fe65fce39d9baa90c64be053eb3c"
+      },
+      {
+        "path": "assets/audio/star_gain.mp3",
+        "type": "managed",
+        "sha256": "sha256:f0e59242198025088e0c92a2b3bf71f61277c351a550c487b281710fe2ad57f1"
+      },
+      {
+        "path": "assets/audio/star_gain.mp3.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "beb0d282f3ac966e363c591f368a428e4c57faa8"
       },
       {
         "path": "assets/audio/sumo_sato_drum_theme.mp3",
@@ -3761,6 +3772,17 @@
         "object": "bf54caeb18e4b6972bd2b991be70f0f7c19ac805"
       },
       {
+        "path": "assets/fine_pixel/star_gain.png",
+        "type": "managed",
+        "sha256": "sha256:41c3c27c5e3ae5844552c824dc8222ddef96eaa06b1fd2a2b22cdde27deb8560"
+      },
+      {
+        "path": "assets/fine_pixel/star_gain.png.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "5620d0c115b948c52eca8edc69398a0e777d6097"
+      },
+      {
         "path": "assets/fine_pixel/sumo_sato.png",
         "type": "managed",
         "sha256": "sha256:310b23696e1ceaa0e47e87c12f8c3fff44bbd6f5ec8929faa8835d3333b1f49e"
@@ -4279,7 +4301,7 @@
         "path": "autoload/audio_director.gd",
         "type": "file",
         "mode": "100644",
-        "object": "c1c9879d79040ded036e8eec1a11baba4d567271"
+        "object": "335671ac85530e0f834a99c9c4ef4479a03e8abc"
       },
       {
         "path": "autoload/audio_director.gd.uid",
@@ -4771,7 +4793,7 @@
         "path": "scripts/game/fight_view.gd",
         "type": "file",
         "mode": "100644",
-        "object": "b48265ddad648038b3fb8f34a26eef30e727eb1e"
+        "object": "9e9adca6b4c3bd2903b665957bd692e880ebd663"
       },
       {
         "path": "scripts/game/fight_view.gd.uid",
@@ -4861,7 +4883,7 @@
         "path": "scripts/main_release.gd",
         "type": "file",
         "mode": "100644",
-        "object": "9b313885394ef59faab3893cee8998f4e5e47d08"
+        "object": "694feeae73eca4d9378a83a8cdb084636798f7f2"
       },
       {
         "path": "scripts/main_release.gd.uid",
@@ -5317,7 +5339,7 @@
         "path": "test/audio_regression.gd",
         "type": "file",
         "mode": "100644",
-        "object": "85fec190597ee06b685da36aa8546b8a2c229084"
+        "object": "9512477e295ed443472043de0ab1e623963b8787"
       },
       {
         "path": "test/audio_regression.gd.uid",
@@ -5923,7 +5945,7 @@
         "path": "tools/verify_exported_pack.gd",
         "type": "file",
         "mode": "100644",
-        "object": "7dba28504461318f5459e4466182178ea911d5eb"
+        "object": "e0370dd34674b55d295b06a5bc6e7e50ab899561"
       },
       {
         "path": "tools/verify_exported_pack.gd.uid",
@@ -6078,7 +6100,7 @@
     ]
   },
   "build": {
-    "snapshotId": "sha256:d2180adbae628cb3ae819644e840ee1ca63c54b463abfc406e233f41a5ddfd9b",
+    "snapshotId": "sha256:e768f124e716251128caa19fa050cd512449656812d0fd64f279d536fa3cff7a",
     "toolchain": {
       "engineVersion": "4.7.2.stable.official.ed1daf0bf",
       "engineDigest": "sha256:3fcb80f4fe794e3859360eb641d8c41d8ffe2c2e54ba1981e55a76851d5ed1f4",
@@ -6086,26 +6108,26 @@
         "debug": "sha256:08962aefef811b603541d7951ac67ef00413aad2d978855183c28adee98f626a",
         "release": "sha256:d3ee2f08cef0cf3cf6678a6355a92a8db48ccdd35cbd2e8bfd5f0e8a0b4032a0"
       },
-      "runtimeDigest": "sha256:6f208a0f5fc6c8642ea243c46936c6dd638480eca36cc95293a614072547d1d9"
+      "runtimeDigest": "sha256:e7d32a3aa86346f581faee8159c7ebdd9e56852ad4bdd5865ab3a0eeb929ce39"
     },
     "profile": "release",
     "export": {
       "profile": "release",
-      "snapshotId": "sha256:d2180adbae628cb3ae819644e840ee1ca63c54b463abfc406e233f41a5ddfd9b",
+      "snapshotId": "sha256:e768f124e716251128caa19fa050cd512449656812d0fd64f279d536fa3cff7a",
       "files": {
         "THIRD_PARTY_NOTICES.txt": "sha256:c729a77bf07eb9745b2d89c3ce4ead3357438366f41743d2755ae35f98509cf9",
         "index.apple-touch-icon.png": "sha256:e1b9a8ca8b89fd249f0a6ec6fb85faaff8624752c4c626962c3961f0d424e526",
         "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
         "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-        "index.html": "sha256:cf09a073495b3c579c06fa7d4113dbe1ec30dc855e1f2ebedacd12ec6fcffdb7",
+        "index.html": "sha256:e120a75f42ec2027db144ad843e4a3bc5de97a6acd511143530b525b82f34193",
         "index.icon.png": "sha256:86108d23c835f0a6983ad3161f615b255176422a03ec2ecdea6270dadd9022ee",
         "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
-        "index.pck": "sha256:f7be9a78f251f3b78a6858023bc9d8417927c55a08474e1e768a7834e81dcc1a",
+        "index.pck": "sha256:129e7eba3b1a7e1ede53859c04ac4520863114da1b5ed9f2b7cbae9e48d69570",
         "index.png": "sha256:5743a648b82437e0e60db5e4aa08103cea96b01e110961082223c0e7fa819ebf",
         "index.wasm": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
         "open-source-licenses.html": "sha256:9215f5fdd50039a9b6f3d8f0271cbc21bbdf64b917fb118dd29c8a16b9974e00"
       },
-      "digest": "sha256:39c3a9624091c4cbba0327e40718f053f0b669afc4d16c0697cbc299ed7f18e6"
+      "digest": "sha256:775fea5e97efb64fe35a10b8a9f965b038a374c9326c843164bb51dd6a104dcb"
     }
   },
   "artifacts": {
@@ -6114,8 +6136,8 @@
       "sha256": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
     },
     "pck": {
-      "path": "/manus-storage/public/game/sha256/f7be9a78f251f3b78a6858023bc9d8417927c55a08474e1e768a7834e81dcc1a.pck",
-      "sha256": "sha256:f7be9a78f251f3b78a6858023bc9d8417927c55a08474e1e768a7834e81dcc1a"
+      "path": "/manus-storage/public/game/sha256/129e7eba3b1a7e1ede53859c04ac4520863114da1b5ed9f2b7cbae9e48d69570.pck",
+      "sha256": "sha256:129e7eba3b1a7e1ede53859c04ac4520863114da1b5ed9f2b7cbae9e48d69570"
     }
   },
   "files": {
@@ -6124,7 +6146,7 @@
     "index.apple-touch-icon.png": "sha256:e1b9a8ca8b89fd249f0a6ec6fb85faaff8624752c4c626962c3961f0d424e526",
     "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
     "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-    "index.html": "sha256:60a803abc7ea0b79df49c0f6a0b840c3f420c104b0bda8c21aea0c5f505b9c0d",
+    "index.html": "sha256:d6b873cb788aa5f86c1d9cc79e5553589fea6c970ae284c6f891eeaca626dcce",
     "index.icon.png": "sha256:86108d23c835f0a6983ad3161f615b255176422a03ec2ecdea6270dadd9022ee",
     "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
     "index.png": "sha256:5743a648b82437e0e60db5e4aa08103cea96b01e110961082223c0e7fa819ebf",
