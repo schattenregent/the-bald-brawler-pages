@@ -120,6 +120,16 @@ jobs:
         run: |
           python3 tools/check_release_delivery.py --delivery proxy --manifest game-release.json
 
+  smoke-test-manus-pilot:
+    name: Separate full check of direct PCK and proxied WASM
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare the active Manus pilot with the frozen build
+        run: |
+          python3 tools/check_release_delivery.py --delivery pilot --manifest game-release.json
+
   optional-cdn-diagnostics:
     name: Optional CDN / Brotli-Range diagnostics, not a publication gate
     if: github.event_name == 'workflow_dispatch' && inputs.cdn_diagnostics
