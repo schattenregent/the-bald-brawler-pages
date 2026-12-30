@@ -4,6 +4,7 @@
 Standard: Manus Same-Origin-Proxy. --delivery pages prüft Pages unabhängig von
 Manus/CDN. --delivery cdn ist eine getrennte Diagnose; nur dort ist
 --check-wasm-range zulässig. Browser-Spielstart bleibt eine eigene Pflichtprüfung.
+--delivery pilot prüft PCK direkt aus Storage und WASM über den Proxy.
 Signierte Weiterleitungs-URLs werden nicht ausgegeben oder dauerhaft gespeichert.
 """
 import argparse
@@ -75,12 +76,12 @@ def asset_headers(blocks, kind, delivery):
         # representation must vary on Accept-Encoding; identity is also valid.
         if encoding != 'identity':
             require('accept-encoding' in final.get('vary', '').lower(), f'{kind}: encoded proxy response lacks Vary')
-    if delivery == 'cdn':
+    if delivery in ('cdn', 'storage'):
         require(final.get('access-control-allow-origin') == '*', f'{kind}: final CDN CORS missing')
         for block in blocks[:-1]:
             if 300 <= block['status'] < 400:
                 require(block.get('access-control-allow-origin') == '*', f'{kind}: redirect CORS missing')
-        if kind == 'wasm':
+        if delivery == 'cdn' and kind == 'wasm':
             require(encoding == 'br', 'wasm: expected Brotli CDN delivery')
             require('accept-encoding' in final.get('vary', '').lower(), 'wasm: missing CDN Vary: Accept-Encoding')
     return final, encoding
@@ -102,9 +103,9 @@ def result_for(body, blocks, metrics, kind, sha, delivery, label, request_range=
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--delivery', choices=['proxy', 'pages', 'cdn'], default='proxy')
+    parser.add_argument('--delivery', choices=['proxy', 'pages', 'cdn', 'pilot'], default='proxy')
     parser.add_argument('--manus-url', default='https://baldbrawlpub-zduaykdy.manus.game')
-    parser.add_argument('--manifest', type=Path, help='Eingefrorenes natives Manifest statt Live-Manifest')
+    parser.add_argument('--manifest', type=Path, help='Erwartetes eingefrorenes Manifest; Live-Manifest wird immer verglichen')
     parser.add_argument('--pages-url', help='Pages unabhängig prüfen oder gleiche native Hashwerte vergleichen')
     parser.add_argument('--check-wasm-range', action='store_true', help='Optionale CDN-Diagnose: Range muss vollständige WASM liefern')
     args = parser.parse_args()
@@ -116,12 +117,37 @@ def main():
     origin = f'{origin_parts.scheme}://{origin_parts.netloc}'
     manifest = json.loads(args.manifest.read_text()) if args.manifest else None
     results = []
+    manifest_checks = []
     with tempfile.TemporaryDirectory(prefix='game-delivery-') as temporary:
         directory = Path(temporary)
+        targets = []
         if args.delivery != 'pages':
+            targets.append(('Manus', base))
+        if args.pages_url:
+            targets.append(('Pages', args.pages_url.rstrip('/') + '/'))
+        for label, root in targets:
+            parts = urlsplit(root)
+            require(parts.scheme == 'https' and parts.netloc, f'{label} origin must be HTTPS')
+            target_origin = f'{parts.scheme}://{parts.netloc}'
+            print(f'Checking live {label} release manifest...', flush=True)
+            body, _, metrics = download(urljoin(root, 'game-release.json'), directory,
+                                        f'{label.lower()}-live-release', target_origin)
+            live = json.loads(body.read_text())
+            require(live.get('schema') == 'manus.game.release/v1', f'{label}: unsupported release manifest')
+            require(re.fullmatch(r'sha256:[a-f0-9]{64}', live['build']['snapshotId']),
+                    f'{label}: malformed release snapshot')
             if manifest is None:
-                body, _, _ = download(urljoin(base, 'game-release.json'), directory, 'manifest', origin)
-                manifest = json.loads(body.read_text())
+                manifest = live
+            else:
+                require(live['build']['snapshotId'] == manifest['build']['snapshotId'],
+                        f'{label}: live release differs from expected snapshot')
+                require(live['artifacts'] == manifest['artifacts'],
+                        f'{label}: live artifact paths/hashes differ')
+            manifest_checks.append({'host': label.lower(), 'kind': 'game-release.json', 'status': 200,
+                                    'snapshotId': live['build']['snapshotId'],
+                                    'ttfbSeconds': metrics['time_starttransfer'],
+                                    'totalSeconds': metrics['time_total']})
+        if args.delivery != 'pages':
             cases = [('wasm', False), ('pck', False)]
             if args.check_wasm_range:
                 cases.append(('wasm', True))
@@ -131,12 +157,13 @@ def main():
                 require(re.fullmatch(r'sha256:[a-f0-9]{64}', sha), f'{kind}: malformed hash')
                 expected_path = f'/manus-storage/public/game/sha256/{sha[7:]}.{kind}'
                 require(artifact.get('path') == expected_path, f'{kind}: path/hash mismatch')
-                path = f'/api/game-assets/{kind}?sha256={sha[7:]}' if args.delivery == 'proxy' else expected_path
+                delivery = ('storage' if kind == 'pck' else 'proxy') if args.delivery == 'pilot' else args.delivery
+                path = f'/api/game-assets/{kind}?sha256={sha[7:]}' if delivery == 'proxy' else expected_path
                 label = f'{kind}-range' if request_range else kind
-                print(f'Checking full {args.delivery} {label}...', flush=True)
+                print(f'Checking full {delivery} {label}...', flush=True)
                 body, blocks, metrics = download(urljoin(base, path), directory, label, origin,
                                                  'br' if kind == 'wasm' else 'identity', request_range)
-                results.append(result_for(body, blocks, metrics, kind, sha, args.delivery, label, request_range))
+                results.append(result_for(body, blocks, metrics, kind, sha, delivery, label, request_range))
         if args.pages_url:
             pages = args.pages_url.rstrip('/') + '/'
             pages_parts = urlsplit(pages)
@@ -144,7 +171,10 @@ def main():
             pages_origin = f'{pages_parts.scheme}://{pages_parts.netloc}'
             body, _, _ = download(urljoin(pages, 'static-assets.json'), directory, 'pages-manifest', pages_origin)
             static = json.loads(body.read_text())
+            require(static.get('schema') == 1, 'Pages static manifest schema changed')
             require(static.get('mode') == 'external-static-same-origin', 'Pages hosting mode changed')
+            expected_version = '-'.join(manifest['artifacts'][kind]['sha256'][7:19] for kind in ('wasm', 'pck'))
+            require(static.get('version') == expected_version, 'Pages static manifest release version mismatch')
             for kind in ('wasm', 'pck'):
                 items = [(name, item) for name, item in static['files'].items()
                          if re.fullmatch(rf'game-[0-9a-f]{{12}}\.{kind}', name)]
@@ -161,6 +191,7 @@ def main():
                 require(result['decodedBytes'] == item['bytes'], f'Pages {kind}: decoded size mismatch')
                 results.append(result)
     print(json.dumps({'ok': True, 'delivery': args.delivery, 'checks': results,
+                      'manifestChecks': manifest_checks, 'expectedManifestProvided': args.manifest is not None,
                       'browserGate': 'separate-required', 'cdnRangeGate': 'optional-diagnostics-only'}, indent=2))
 
 
