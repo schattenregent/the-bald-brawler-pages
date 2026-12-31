@@ -4,7 +4,7 @@
   "engineVersion": "4.7.2.stable.official.ed1daf0bf",
   "inputs": {
     "objectFormat": "sha1",
-    "tree": "cc91aadbd7be24d2fe911eceebdfff7f6ed5281a",
+    "tree": "951bda3e7ba27fdb624f7db591cd6696a7057cae",
     "entries": [
       {
         "path": ".gitignore",
@@ -40,7 +40,7 @@
         "path": "assets.lock.json",
         "type": "file",
         "mode": "100644",
-        "object": "abc9d3a0b1ef005e215725628392eec7b86d6f1a"
+        "object": "b3752b573a0346831ead4aab0497f9f6cb087f18"
       },
       {
         "path": "assets/audio/announcer_tko.wav",
@@ -294,6 +294,358 @@
         "type": "file",
         "mode": "100644",
         "object": "d61176ee2f6ebae34003cb4d539a6867f598a26f"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/count_1.ogg",
+        "type": "managed",
+        "sha256": "sha256:3b916ff6c0fc5ee3941f295ce4fe5cc15e9bf5632ec9c2ece63721b62ae7049f"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/count_1.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "0f51bf8e44ffa778cc9c1d9b6a3fc85ae4040ec0"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/count_10.ogg",
+        "type": "managed",
+        "sha256": "sha256:d0379bc6738911e364bc3ccc5972b03663e8091087062b52b3d62de44254f56c"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/count_10.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "3700fa4ed340a4639e409b1f515c146ab4fa0b8c"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/count_2.ogg",
+        "type": "managed",
+        "sha256": "sha256:b1585013ecf3944a98d09d8b19fd7d5dbafc1864b2b1579994d03bcc06805764"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/count_2.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "102482b6067d843e74fde6f7bfb9320d421b4845"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/count_3.ogg",
+        "type": "managed",
+        "sha256": "sha256:052dd66d881c953667f72406ec5693e3f1e6b4dc795efb098159beb18b5f3c29"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/count_3.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "db5f178d8188831e0a88bea4b6832cfd7774b1e5"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/count_4.ogg",
+        "type": "managed",
+        "sha256": "sha256:c0e624642fa2e324553d8d0a2bc1bf55e37fb0e41eb5bc4a03295bb229ae9310"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/count_4.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "fdbc22c03652d0a41e51ae962653f8a5d8bf3bd0"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/count_5.ogg",
+        "type": "managed",
+        "sha256": "sha256:5b82122be3bfb3c7773bf5f0439507de0ca2fbe6eafb65a4d59169388c70db77"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/count_5.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "257ae43a265811e66961de7cc15a77398bdc3624"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/count_6.ogg",
+        "type": "managed",
+        "sha256": "sha256:ddb146ba1bf6c566d81de51c7aae07a56ed28625c367185a181eec8294979771"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/count_6.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "571d39c6678c83551440063486f8898d62d4511c"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/count_7.ogg",
+        "type": "managed",
+        "sha256": "sha256:168e06a2809046a02dc443c3bddc5ac6ec0290967926390d98d7c239c40e1c15"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/count_7.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "a5bf27be74e15b6d27e258403b6ab2b54c8e0921"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/count_8.ogg",
+        "type": "managed",
+        "sha256": "sha256:44c4f88ba3c6a70823aeb6902294b61b505866161bc793fb74660d2c2f795c0e"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/count_8.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "e6c5484f1f7e8f7b09d694a5ffb9d901eaba0655"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/count_9.ogg",
+        "type": "managed",
+        "sha256": "sha256:55c23f54bfc2b0a2058914a16acacad7647ddd5e253a5527c6912c67c8644f29"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/count_9.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "ea53f9184f8fc6c6a83b87b1404de80681f0553f"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/keep_fighting.ogg",
+        "type": "managed",
+        "sha256": "sha256:cef33e4ac0ad8aa8911a1fdc8681e62e64fdf02ffec4a7a26b5053f3473d09ee"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/keep_fighting.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "5bb4650af80eeda9ec60c7152b96dd22877c8ba0"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/ko.ogg",
+        "type": "managed",
+        "sha256": "sha256:a3c526d193f86de20d18e5fac03b34c3fba53a630a173480b85be56bc00ceef0"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/ko.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "942a32647d509221c98c4fe610bb1d9211fcc050"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/round_1.ogg",
+        "type": "managed",
+        "sha256": "sha256:03e285a9812f7d23d594fb60e9665ad40cda8c7d11f0715aad742793392a5d9d"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/round_1.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "3662d5b649a9d06f65d23cc4a2588c1302b78a8b"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/round_2.ogg",
+        "type": "managed",
+        "sha256": "sha256:c80fc39eda5638629d3d7215d807e15eab74cf6332e6af72d08e77c2973181ea"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/round_2.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "83f4aefb450d0514dea36eef4270565a6aaeb5ec"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/round_3.ogg",
+        "type": "managed",
+        "sha256": "sha256:1cb7c929cfee2d37f21f2388730b6346a538dcf41bf8b626730fb6b054a8fd32"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/de/round_3.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "23e94c744c6326e1734d37a1c849ba6f92352b62"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/coach_round.ogg",
+        "type": "managed",
+        "sha256": "sha256:5f2d28cee6ee43ac87d587b8a92df2cf39a4a32b2c54b5fb6a04b7c80242429d"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/coach_round.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "8ec8b5add4d87744a3bd1961f634da594c8452b5"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/count_1.ogg",
+        "type": "managed",
+        "sha256": "sha256:0122a4181739ae9aa95a8080801c9c6211ed23278584d0e63daf9f9950bff0a2"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/count_1.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "d5ac35762ce3ca533f74ca1688f4a3eae1019281"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/count_10.ogg",
+        "type": "managed",
+        "sha256": "sha256:4930e27d8f069046ed6f5b9cbc0e2c8a2e3fb6d9e34b4d4e4ea962c8d19246e5"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/count_10.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "fe95cd09ae30777a5b0f5320d234ea7114539c59"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/count_2.ogg",
+        "type": "managed",
+        "sha256": "sha256:39912de60f6e51fe38d0daa5073542468fa7e7f855796fc00d724ada637e9047"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/count_2.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "dc8d6934855111154cd99229d2c3a1101a6a4a14"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/count_3.ogg",
+        "type": "managed",
+        "sha256": "sha256:70a79dc8cefb8931c8e9c1ff17ef208f7cf7d3c18140ff83541ff97d022a9743"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/count_3.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "6549612692ae3daefd6c566d3125a9d86570bfb9"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/count_4.ogg",
+        "type": "managed",
+        "sha256": "sha256:03e6e9944b25a0cd9439397c50e3effcc21af7cc6276fdaa6463bce5b4c52ce1"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/count_4.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "5cfef21e3f53d706512be4595135d02901bdfae2"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/count_5.ogg",
+        "type": "managed",
+        "sha256": "sha256:b42ced7b69fc1246bf02c2a1eb3faf08ba8086ed1b33c7e345e2bb6652af0a61"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/count_5.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "968c8fe6e3915f875890745ac374f479f49fa6dd"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/count_6.ogg",
+        "type": "managed",
+        "sha256": "sha256:c18cf6d6f4065056595107742a3d470a73b439704ad446f72eead6b88d27a845"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/count_6.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "dd2462fd8bbbea91ee914600bb5bf660f21ccadd"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/count_7.ogg",
+        "type": "managed",
+        "sha256": "sha256:46e89887f31eca4837e3b15735b4d328172b99ecad36df1983a680d10fd58427"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/count_7.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "63c3a654ae5919c744eafeb12f3eda34b43ed258"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/count_8.ogg",
+        "type": "managed",
+        "sha256": "sha256:f4e348c78cb1bce763f7e1d74d584f54a552134ab134689811925b62a56b5700"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/count_8.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "048654023024d3545ca79bfe9f90e8b01a497209"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/count_9.ogg",
+        "type": "managed",
+        "sha256": "sha256:6ccc5dd21866a2dd728aa023e6d142517d2cdc754a1f3d2fe13c2d039eb7c26f"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/count_9.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "235546186fbe3c522fee5807f3c6de49a3e1a608"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/keep_fighting.ogg",
+        "type": "managed",
+        "sha256": "sha256:edcd4297c08d4d0ef3b226935884e09365b892c4b17f5f8e3ac4c0926d2b76ba"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/keep_fighting.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "6776adb8762bb4511ab88f5cf9ac4faaa432778d"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/ko.ogg",
+        "type": "managed",
+        "sha256": "sha256:3e7fe2ec07cc432a5d1a4f7d3cb540e8abcfd7a9e5cf848ed447b74024c14aec"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/ko.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "5701306b0d63dc0f8af2910b56374148b4173d00"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/referee_down.ogg",
+        "type": "managed",
+        "sha256": "sha256:8087c8a0612d76f2f95391880925af99ac562116e05052c828b19a45f283c39a"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/referee_down.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "07f506355ba0dc035b456ad5042ed32c75dd3017"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/round_1.ogg",
+        "type": "managed",
+        "sha256": "sha256:ae8103a32a53ecdf6a98671f4e4ec7c143949501039429042711dd7d40dc873f"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/round_1.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "f345311415606891e233eef8cd25004af24f1d6b"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/round_2.ogg",
+        "type": "managed",
+        "sha256": "sha256:4623def5d7dd5926e70189ebd4a4cc6cb0f1933aff11fc68c260d9d9ed272778"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/round_2.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "f43203a9caa7c028e4c315e3604dbcc2ef7a92a3"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/round_3.ogg",
+        "type": "managed",
+        "sha256": "sha256:4495111009bffff40ede6fc96428368eb84c7621dfb98b0e1c9bd648813fd96a"
+      },
+      {
+        "path": "assets/audio/voice/bilingual/en/round_3.ogg.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "4e1ba43a00ea4a6310348052e78fc712fc93534c"
       },
       {
         "path": "assets/coach/coach_konrad_fine.png",
@@ -4301,7 +4653,7 @@
         "path": "autoload/audio_director.gd",
         "type": "file",
         "mode": "100644",
-        "object": "335671ac85530e0f834a99c9c4ef4479a03e8abc"
+        "object": "4d64f803bbe5955bf5135f22ad78a19db044ff25"
       },
       {
         "path": "autoload/audio_director.gd.uid",
@@ -4313,7 +4665,7 @@
         "path": "autoload/i18n.gd",
         "type": "file",
         "mode": "100644",
-        "object": "3d681a34e4b3771b2d3a6e01cfb7ef8d72c1e101"
+        "object": "5592b5f32b1b6385c6a2e2a971026246e028371f"
       },
       {
         "path": "autoload/i18n.gd.uid",
@@ -4337,7 +4689,7 @@
         "path": "autoload/save_store.gd",
         "type": "file",
         "mode": "100644",
-        "object": "7aba9696dc70c72f4b3ae9cad4fbb96bac6f125e"
+        "object": "3bf6c4a9340d5cc45cbcf08204ead77de8fd7c0f"
       },
       {
         "path": "autoload/save_store.gd.uid",
@@ -4547,13 +4899,19 @@
         "path": "game-verification.json",
         "type": "file",
         "mode": "100644",
-        "object": "1f6c9e8de7d7efa1b139ff5ee00c890603a0955e"
+        "object": "78fe80b12d906839201ba3b5aab76e2459683d22"
+      },
+      {
+        "path": "localization/de.json",
+        "type": "file",
+        "mode": "100644",
+        "object": "d43f2b5123b8817d658f8adc4d8a2dc25c53f658"
       },
       {
         "path": "localization/en.json",
         "type": "file",
         "mode": "100644",
-        "object": "780af8c1d69c975e3862fd1068eb6adc81014381"
+        "object": "044ed6e91a9188f6acfce2231dae3a04b7289406"
       },
       {
         "path": "localization/zh-CN.json",
@@ -4571,7 +4929,7 @@
         "path": "plan.md",
         "type": "file",
         "mode": "100644",
-        "object": "72f87bca774359dfb090fbb6ef32e70093499be7"
+        "object": "f7eabc713233f746f505254761e12201a9aa6b26"
       },
       {
         "path": "project.godot",
@@ -4793,7 +5151,7 @@
         "path": "scripts/game/fight_view.gd",
         "type": "file",
         "mode": "100644",
-        "object": "9e9adca6b4c3bd2903b665957bd692e880ebd663"
+        "object": "8f73edb8153203f7a17c841238e3398272e97d17"
       },
       {
         "path": "scripts/game/fight_view.gd.uid",
@@ -4883,7 +5241,7 @@
         "path": "scripts/main_release.gd",
         "type": "file",
         "mode": "100644",
-        "object": "694feeae73eca4d9378a83a8cdb084636798f7f2"
+        "object": "5f03e33c82105757de26e47fce3d3c70892e7615"
       },
       {
         "path": "scripts/main_release.gd.uid",
@@ -4985,7 +5343,7 @@
         "path": "scripts/online/certificate_exporter.gd",
         "type": "file",
         "mode": "100644",
-        "object": "b0000b0d9904ae4bc865266c6c4ac2ea4de64f66"
+        "object": "436a559db77ee5cc901c157df55f05fa0c7de36e"
       },
       {
         "path": "scripts/online/certificate_exporter.gd.uid",
@@ -5033,7 +5391,7 @@
         "path": "scripts/ui/fight_hud.gd",
         "type": "file",
         "mode": "100644",
-        "object": "706ab41684575288d3a705ad99ce906d2e3bf0b4"
+        "object": "0821b80ccb702c48c8f0c119ab57650efc045772"
       },
       {
         "path": "scripts/ui/fight_hud.gd.uid",
@@ -5069,7 +5427,7 @@
         "path": "scripts/ui/pre_fight_card.gd",
         "type": "file",
         "mode": "100644",
-        "object": "57196a067e4be1fd9f4bf22487dfea194025ab1c"
+        "object": "9b062b931ece878108901b62e029dfb0797de421"
       },
       {
         "path": "scripts/ui/pre_fight_card.gd.uid",
@@ -5093,7 +5451,7 @@
         "path": "scripts/ui/round_break_fx.gd",
         "type": "file",
         "mode": "100644",
-        "object": "b338921f512e9b009131ef18edd90ad487a2a858"
+        "object": "c5832ee502a1645fb65989a93e49776c7a490665"
       },
       {
         "path": "scripts/ui/round_break_fx.gd.uid",
@@ -5105,7 +5463,7 @@
         "path": "scripts/ui/screen_factory.gd",
         "type": "file",
         "mode": "100644",
-        "object": "8630f6b47ca6e88b5be52a1396a9e92efbcef4bd"
+        "object": "6b94e8e3682c8dc1ee0de13b0cf4e46f8ee40bcc"
       },
       {
         "path": "scripts/ui/screen_factory.gd.uid",
@@ -5129,7 +5487,7 @@
         "path": "scripts/ui/tutorial_callout.gd",
         "type": "file",
         "mode": "100644",
-        "object": "21ba58433205b6bb60869c0aa10909de5e742fe0"
+        "object": "a375c014d986826092212c167fb088f124975054"
       },
       {
         "path": "scripts/ui/tutorial_callout.gd.uid",
@@ -5354,6 +5712,30 @@
         "object": "ba07f307d99b9b12ef433286b7169362161b8bf1"
       },
       {
+        "path": "test/bilingual_language_test.gd",
+        "type": "file",
+        "mode": "100644",
+        "object": "d6ac7c6465a604439ad6b884beab9e485f8c87d9"
+      },
+      {
+        "path": "test/bilingual_language_test.gd.uid",
+        "type": "file",
+        "mode": "100644",
+        "object": "55ea9d1f4e3ed68ca81d259e19aa0fb2b027ec23"
+      },
+      {
+        "path": "test/bilingual_voice_test.gd",
+        "type": "file",
+        "mode": "100644",
+        "object": "8b1b578aac44c61d32b51466b0cf94ba624f141b"
+      },
+      {
+        "path": "test/bilingual_voice_test.gd.uid",
+        "type": "file",
+        "mode": "100644",
+        "object": "603e64f3d80397ca578397c67b7b2776472c4a43"
+      },
+      {
         "path": "test/collision_boundary_audit.gd",
         "type": "file",
         "mode": "100644",
@@ -5393,7 +5775,7 @@
         "path": "test/intro_input_regression.gd",
         "type": "file",
         "mode": "100644",
-        "object": "1d560986f4ff24a7b054a0b0583d8f7606b96bf2"
+        "object": "ef3069a918301f2846ae22ff8155a32e0009eaa4"
       },
       {
         "path": "test/intro_input_regression.gd.uid",
@@ -6089,7 +6471,7 @@
         "path": "web/loading.html",
         "type": "file",
         "mode": "100644",
-        "object": "1c0910ddba2add337c28c7955b40e2abc899b36a"
+        "object": "6c031594b02bbccb839e4383d9977164b18b4b5e"
       },
       {
         "path": "web/site.webmanifest",
@@ -6100,7 +6482,7 @@
     ]
   },
   "build": {
-    "snapshotId": "sha256:b16b564b1fe6b44989bc7eb24cc9c65145e6c309b02d50e28c9f12653f11f41e",
+    "snapshotId": "sha256:c59576557740d591959f25e08f8897be0888eed9ab88840b063426c25de00a22",
     "toolchain": {
       "engineVersion": "4.7.2.stable.official.ed1daf0bf",
       "engineDigest": "sha256:3fcb80f4fe794e3859360eb641d8c41d8ffe2c2e54ba1981e55a76851d5ed1f4",
@@ -6108,26 +6490,26 @@
         "debug": "sha256:08962aefef811b603541d7951ac67ef00413aad2d978855183c28adee98f626a",
         "release": "sha256:d3ee2f08cef0cf3cf6678a6355a92a8db48ccdd35cbd2e8bfd5f0e8a0b4032a0"
       },
-      "runtimeDigest": "sha256:e7d32a3aa86346f581faee8159c7ebdd9e56852ad4bdd5865ab3a0eeb929ce39"
+      "runtimeDigest": "sha256:7749ac71a5b332399e23f5d589d98468804758b626f462297b436b72e1bb3583"
     },
     "profile": "release",
     "export": {
       "profile": "release",
-      "snapshotId": "sha256:b16b564b1fe6b44989bc7eb24cc9c65145e6c309b02d50e28c9f12653f11f41e",
+      "snapshotId": "sha256:c59576557740d591959f25e08f8897be0888eed9ab88840b063426c25de00a22",
       "files": {
         "THIRD_PARTY_NOTICES.txt": "sha256:c729a77bf07eb9745b2d89c3ce4ead3357438366f41743d2755ae35f98509cf9",
         "index.apple-touch-icon.png": "sha256:e1b9a8ca8b89fd249f0a6ec6fb85faaff8624752c4c626962c3961f0d424e526",
         "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
         "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-        "index.html": "sha256:1c27677233e95f118ea8ceefb0594dc9e26532d7b3bbdb45522ae82a7d6606fb",
+        "index.html": "sha256:cbfe4d8e2493cbd0d9d0ff2bf88478588d3cbca2ff0e73bb12c78ba3ecb507b8",
         "index.icon.png": "sha256:86108d23c835f0a6983ad3161f615b255176422a03ec2ecdea6270dadd9022ee",
         "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
-        "index.pck": "sha256:e350ebd397480b4626df8ada59c3ec79536b092dc146ab5eaf25c32d58fb4962",
+        "index.pck": "sha256:575ad5ff6d08a07d73bad010ed051cf4dc2e62ac0aba00410b7137f6d749c7b4",
         "index.png": "sha256:5743a648b82437e0e60db5e4aa08103cea96b01e110961082223c0e7fa819ebf",
         "index.wasm": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
         "open-source-licenses.html": "sha256:9215f5fdd50039a9b6f3d8f0271cbc21bbdf64b917fb118dd29c8a16b9974e00"
       },
-      "digest": "sha256:82fb33ccaf5e9f16de7b3590a0750da04862927eee803c3fe87e042ed8a6aaca"
+      "digest": "sha256:3d0c9af793d8c305a251244492ddca864e1d95d3e146c97d9b5849d1b5456ce2"
     }
   },
   "artifacts": {
@@ -6136,8 +6518,8 @@
       "sha256": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
     },
     "pck": {
-      "path": "/manus-storage/public/game/sha256/e350ebd397480b4626df8ada59c3ec79536b092dc146ab5eaf25c32d58fb4962.pck",
-      "sha256": "sha256:e350ebd397480b4626df8ada59c3ec79536b092dc146ab5eaf25c32d58fb4962"
+      "path": "/manus-storage/public/game/sha256/575ad5ff6d08a07d73bad010ed051cf4dc2e62ac0aba00410b7137f6d749c7b4.pck",
+      "sha256": "sha256:575ad5ff6d08a07d73bad010ed051cf4dc2e62ac0aba00410b7137f6d749c7b4"
     }
   },
   "files": {
@@ -6146,7 +6528,7 @@
     "index.apple-touch-icon.png": "sha256:e1b9a8ca8b89fd249f0a6ec6fb85faaff8624752c4c626962c3961f0d424e526",
     "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
     "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-    "index.html": "sha256:d03b39502e47925b85d5484a137611010a6641914b961ee8eec8acc31743aa05",
+    "index.html": "sha256:dcfaff6b7bc03d53bfabca5b88059f521a087677fb7d3841f450ca0a5b9c7b0b",
     "index.icon.png": "sha256:86108d23c835f0a6983ad3161f615b255176422a03ec2ecdea6270dadd9022ee",
     "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
     "index.png": "sha256:5743a648b82437e0e60db5e4aa08103cea96b01e110961082223c0e7fa819ebf",

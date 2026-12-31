@@ -52,12 +52,15 @@ Source SHA-256: 38f4c5f927f746b3dfa4c3a5d7edf0b7a3e828e27438418fa54f9e1565289412
     #loading progress::-webkit-progress-bar { background: #000; border-radius: 0; }
     #loading progress::-webkit-progress-value { background: linear-gradient(90deg, #e52825, #fce83c); border-radius: 0; }
     #loading progress::-moz-progress-bar { background: linear-gradient(90deg, #e52825, #fce83c); border-radius: 0; }
-    #loading button { min-height: 44px; border: 3px solid #fcfcfc; border-radius: 0; background: #d82800; color: #fcfcfc; font-weight: 700; }
-    #loading button:focus-visible { outline: 3px solid #fce83c; outline-offset: 4px; }
-    #loading [hidden] { display: none; }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
-  </style>
-  <style>
+	    #loading button { min-height: 44px; border: 3px solid #fcfcfc; border-radius: 0; background: #d82800; color: #fcfcfc; font-weight: 700; }
+	    #loading button:focus-visible { outline: 3px solid #fce83c; outline-offset: 4px; }
+	    #loading [hidden] { display: none; }
+	    #language-choice { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+	    #language-choice button { padding:4px 14px; background:#091638; }
+	    #language-choice button[aria-pressed="true"] { color:#fce83c; border-color:#fce83c; }
+	    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+	  </style>
+	  <style>
     :root { color-scheme: dark; }
     html, body { background:#081332; overscroll-behavior:none; }
     body { padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
@@ -69,18 +72,22 @@ Source SHA-256: 38f4c5f927f746b3dfa4c3a5d7edf0b7a3e828e27438418fa54f9e1565289412
   <section id="loading" role="status">
     <div id="loading-panel">
     <img id="loading-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABdElEQVR42u2aoVLDQBRFN4CoQERUIJAIBIIPqKiI6CdUIBBIJB/QD0BWIBAVFZFIRAUiH4BAVCARCEQEAkGn6H3M7M7Oe0nayblup902OfPu3ZfNZvlwsnU91oHruQDQdwBH1j9Yfz03esH5cEIFAAAAO5QB0vO/q0dvfHg5Ds7fvL7obqC4UWUEFgAAGbBfnpdaz6698flskZQJWAAAZICtrD1OBQAAAN1mgFz35brbtc5GI3F9LqkvwAIAIANsdXF1G/z8bTlvdD4VAAAAdJsBWo9ae5wKAAAAgspSzwfE9gRT9V5Vwd4+OdQS3xNgAQDQBzSrWG//Tw9lq30BFgAAfYDunKB1X6Bd9z/cSfD7p+6TCgAAAAwzIJYJ2vcIcl8/5nEqAAAAaPdZoC6ewh5ea/9hoZpdum9vPHXHVAAAAKDIgJjnzTX98Xv5cuCN74WnY+JZAAsAwLYPaF0iE+5EJsTEGSEsAIBm9wOoAAAAYK/0B4ZsXPpGj1A0AAAAAElFTkSuQmCC" alt="" width="96" height="96">
-    <h1 id="game-title"></h1>
-    <p id="loading-subtitle">WORLD CIRCUIT</p>
-    <p id="loading-status">Loading…</p>
-    <progress id="loading-progress" aria-label="Download progress"></progress>
-    <p id="loading-notice" hidden></p>
+	    <h1 id="game-title"></h1>
+	    <p id="loading-subtitle">WORLD CIRCUIT</p>
+	    <div id="language-choice" role="group" aria-label="Sprache / Language">
+	      <button id="language-de" type="button" lang="de" aria-pressed="false">Deutsch</button>
+	      <button id="language-en" type="button" lang="en" aria-pressed="false">English</button>
+	    </div>
+	    <p id="loading-status">Loading…</p>
+	    <progress id="loading-progress" aria-label="Download progress"></progress>
+	    <p id="loading-notice" hidden></p>
     <button id="loading-retry" type="button" hidden>Retry</button>
     <noscript>JavaScript is required to play this game.</noscript>
     </div>
   </section>
   <script>
 (() => {
-  const assets = {"index.wasm": "game-fc74679e3b97.wasm", "index.pck": "game-e350ebd39748.pck", "game.pck": "game-e350ebd39748.pck", "game.wasm": "game-fc74679e3b97.wasm"};
+  const assets = {"index.wasm": "game-fc74679e3b97.wasm", "index.pck": "game-575ad5ff6d08.pck", "game.pck": "game-575ad5ff6d08.pck", "game.wasm": "game-fc74679e3b97.wasm"};
   const originalFetch = window.fetch.bind(window);
   window.fetch = (input, init) => {
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : (input && input.url) || '';
@@ -96,7 +103,7 @@ Source SHA-256: 38f4c5f927f746b3dfa4c3a5d7edf0b7a3e828e27438418fa54f9e1565289412
 </script>
 <script>
     (() => {
-      const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":49504380,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+      const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":50168752,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
       config.ensureCrossOriginIsolationHeaders = false;
       const threads = false;
       const canvas = document.getElementById('canvas');
@@ -199,16 +206,39 @@ Source SHA-256: 38f4c5f927f746b3dfa4c3a5d7edf0b7a3e828e27438418fa54f9e1565289412
           }
         }
       };
-      document.getElementById('game-title').textContent = 'THE BALD BRAWLER';
-      // No saved game preference is visible here: follow the browser's preferred language.
-      const zh = false;
-      document.documentElement.lang = 'de';
-      status.textContent = zh ? '正在加载…' : 'Ring wird aufgebaut…';
-      retry.textContent = zh ? '重试' : 'Erneut versuchen';
-      progress.setAttribute('aria-label', zh ? '下载进度' : 'Ladefortschritt');
-      let failed = false;
-      let ready = false;
-      const startedAt = performance.now();
+	      document.getElementById('game-title').textContent = 'THE BALD BRAWLER';
+	      const loaderCopy = {
+	        de: { loading:'Ring wird aufgebaut…', starting:'Spiel startet…', retry:'Erneut versuchen', progress:'Ladefortschritt', stalled:'Gerade kein Ladefortschritt. Du kannst warten oder es erneut versuchen.', slow:'Lädt noch. Du kannst warten oder es erneut versuchen.', error:'Das Spiel konnte nicht geladen werden. Bitte erneut versuchen.', canvas:'Dein Browser unterstützt kein Canvas.' },
+	        en: { loading:'Building the ring…', starting:'Starting game…', retry:'Try again', progress:'Loading progress', stalled:'No loading progress right now. You can wait or try again.', slow:'Still loading. You can wait or try again.', error:'The game could not be loaded. Please try again.', canvas:'Your browser does not support canvas.' }
+	      };
+	      let locale = /^de(?:[-_]|$)/i.test(navigator.languages?.[0] || navigator.language || '') ? 'de' : 'en';
+	      let chosen = false;
+	      try { const saved=localStorage.getItem('bald_brawler_language'); if(['de','en'].includes(saved)){locale=saved;chosen=true;} } catch (_) {}
+	      let statusKey = 'loading', noticeKey = '', statusDetail = '', progressPercent = null;
+	      const renderLanguage = () => {
+	        const copy=loaderCopy[locale];
+	        document.documentElement.lang=locale;
+	        window.__baldBrawlerLanguage=locale;
+	        window.__baldBrawlerLanguageChosen=chosen;
+	        status.textContent=statusKey==='percent' ? `${progressPercent}%` : copy[statusKey]+statusDetail;
+	        retry.textContent=copy.retry;
+	        progress.setAttribute('aria-label',copy.progress);
+	        canvas.textContent=copy.canvas;
+	        if(noticeKey)notice.textContent=copy[noticeKey];
+	        for(const language of ['de','en'])document.getElementById(`language-${language}`).setAttribute('aria-pressed',String(language===locale));
+	      };
+	      window.__baldBrawlerApplyLanguage = (language, notifyGame=true, explicit=true) => {
+	        if(!['de','en'].includes(language))return;
+	        locale=language;
+	        if(explicit){chosen=true;try{localStorage.setItem('bald_brawler_language',language);}catch(_) {}}
+	        renderLanguage();
+	        if(notifyGame && typeof window.__baldBrawlerOnLanguageChanged==='function')window.__baldBrawlerOnLanguageChanged(language);
+	      };
+	      for(const language of ['de','en'])document.getElementById(`language-${language}`).addEventListener('click',()=>window.__baldBrawlerApplyLanguage(language));
+	      renderLanguage();
+	      let failed = false;
+	      let ready = false;
+	      const startedAt = performance.now();
       let lastProgressAt = startedAt;
       let downloadedBytes = 0;
       let downloadComplete = false;
@@ -245,16 +275,14 @@ Source SHA-256: 38f4c5f927f746b3dfa4c3a5d7edf0b7a3e828e27438418fa54f9e1565289412
         window.location.reload();
       });
       const updateNotice = () => {
-        if (failed || ready || performance.now() - startedAt < 30000) return;
-        notice.hidden = false;
-        retry.hidden = false;
-        const message = performance.now() - lastProgressAt >= 30000
-          ? (zh ? '暂未看到新的加载进度。可以继续等待，或重试。' : 'Gerade kein Ladefortschritt. Du kannst warten oder es erneut versuchen.')
-          : (zh ? '仍在加载。可以继续等待，或重试。' : 'Lädt noch. Du kannst warten oder es erneut versuchen.');
-        if (notice.textContent !== message) notice.textContent = message;
-      };
-      const onWindowError = (event) => fail(event.error || new Error('Engine startup error'));
-      const onUnhandledRejection = (event) => fail(event.reason || new Error('Engine startup rejected'));
+	        if (failed || ready || performance.now() - startedAt < 30000) return;
+	        notice.hidden = false;
+	        retry.hidden = false;
+	        noticeKey = performance.now() - lastProgressAt >= 30000 ? 'stalled' : 'slow';
+	        notice.textContent = loaderCopy[locale][noticeKey];
+	      };
+	      const onWindowError = (event) => fail(event.error || new Error('Engine startup error'));
+	      const onUnhandledRejection = (event) => fail(event.reason || new Error('Engine startup rejected'));
       // Time alone cannot prove failure: downloads and WASM compilation may be slow.
       const startupWatch = setInterval(updateNotice, 1000);
       const stopObserving = () => {
@@ -266,13 +294,15 @@ Source SHA-256: 38f4c5f927f746b3dfa4c3a5d7edf0b7a3e828e27438418fa54f9e1565289412
         if (failed || ready) return;
         failed = true;
         stopObserving();
-        console.error('[game-loading] Startup failed', error);
-        loading.hidden = false;
-        const detail = error && error.message ? ` (${error.message})` : '';
-        status.textContent = zh ? `游戏加载失败，请重试。${detail}` : `Das Spiel konnte nicht geladen werden. Bitte erneut versuchen.${detail}`;
-        progress.hidden = true;
-        notice.hidden = true;
-        retry.hidden = false;
+	        console.error('[game-loading] Startup failed', error);
+	        loading.hidden = false;
+	        const detail = error && error.message ? ` (${error.message})` : '';
+	        statusKey = 'error';
+	        statusDetail = detail;
+	        renderLanguage();
+	        progress.hidden = true;
+	        notice.hidden = true;
+	        retry.hidden = false;
       };
       // Some Godot bootstrap promises do not forward download/compile failures.
       window.addEventListener('error', onWindowError);
@@ -288,18 +318,19 @@ Source SHA-256: 38f4c5f927f746b3dfa4c3a5d7edf0b7a3e828e27438418fa54f9e1565289412
           downloadComplete = true;
           lastProgressAt = performance.now();
         }
-        updateNotice();
-        if (!Number.isFinite(total) || total <= 0 || !Number.isFinite(current) || current < 0) {
-          progress.removeAttribute('value');
-          status.textContent = zh ? '正在加载…' : 'Ring wird aufgebaut…';
-          return;
-        }
-        progress.max = total;
-        progress.value = Math.min(current, total);
-        status.textContent = current >= total
-          ? (zh ? '正在启动游戏…' : 'Spiel startet…')
-          : `${Math.floor(current / total * 100)}%`;
-      };
+	        updateNotice();
+	        if (!Number.isFinite(total) || total <= 0 || !Number.isFinite(current) || current < 0) {
+	          progress.removeAttribute('value');
+	          statusKey = 'loading';
+	          renderLanguage();
+	          return;
+	        }
+	        progress.max = total;
+	        progress.value = Math.min(current, total);
+	        statusKey = current >= total ? 'starting' : 'percent';
+	        progressPercent = Math.floor(current / total * 100);
+	        renderLanguage();
+	      };
       // preview-asset-handoff:start
       const createPreviewAssetFetch = (fetchAsset, baseURL, fileSizes, report = () => {}) => {
         const base = new URL(baseURL);
