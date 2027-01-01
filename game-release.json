@@ -4,13 +4,85 @@
   "engineVersion": "4.7.2.stable.official.ed1daf0bf",
   "inputs": {
     "objectFormat": "sha1",
-    "tree": "d7fdcaa8262bd63e62d8d6c3e359f677c2bbcd59",
+    "tree": "303531e08c6a112ff47e3af121cd2adbe6517897",
     "entries": [
       {
         "path": ".gitignore",
         "type": "file",
         "mode": "100644",
         "object": "0c698f61f8d1d7ae321b33c298d44521b6431f7b"
+      },
+      {
+        "path": ".manus-asset-history/.gdignore",
+        "type": "file",
+        "mode": "100644",
+        "object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": ".manus-asset-history/9012eafb-7986-439d-b748-23f6f10ce5ce.json",
+        "type": "file",
+        "mode": "100644",
+        "object": "ad6d16771082977529ffec3a2bd7e4c7cc10a215"
+      },
+      {
+        "path": ".manus-asset-history/objects/1f395c8bed4c1b9dc7a68ada5741824b3d68cfc1762fccd7cc45d890765910f6",
+        "type": "file",
+        "mode": "100644",
+        "object": "30b823a77f1a18fa0d550a2899cef596aaa265ef"
+      },
+      {
+        "path": ".manus-asset-history/objects/44013fb6cb410d0929ab06994b078ac92adf04ae91dbe4011f3d40045402a03d",
+        "type": "file",
+        "mode": "100644",
+        "object": "e8b57ab60fe97ae9444a9bcf1709613878541dc7"
+      },
+      {
+        "path": ".manus-asset-history/objects/4bbf31fbf2920bac4f41e0b7ded6a42a846fad12983a96739e0d9ee8b1c64ba4",
+        "type": "file",
+        "mode": "100644",
+        "object": "26a767934f62b09c16e537fba4bc8e58e9d9f177"
+      },
+      {
+        "path": ".manus-asset-history/objects/63b16650b4b6dad9c3ba0860758c5a4d259bbf0acfa69fbc480b761b5ae7ca5e",
+        "type": "file",
+        "mode": "100644",
+        "object": "b90c9df4aba19ea1658d0c43f99da02c2c665c00"
+      },
+      {
+        "path": ".manus-asset-history/objects/666ca08cc0208f15ba3c7f0681de470ce5869693b9fd82da9f3b3ca3f32e27f1",
+        "type": "file",
+        "mode": "100644",
+        "object": "f16fa9060fe8d07b399b6cbf03fbaeaf2dd903e3"
+      },
+      {
+        "path": ".manus-asset-history/objects/968fd984a2358203904d6c59a880f99c343ef05913e92506ce530394bb0ab44c",
+        "type": "file",
+        "mode": "100644",
+        "object": "93419732a25ee73033bc785a4c957db18b970328"
+      },
+      {
+        "path": ".manus-asset-history/objects/c177c1b98cb9cb0d58f5f44983e21c9d5f840e52ccaf7c75b1b2a6ef21b972bc",
+        "type": "file",
+        "mode": "100644",
+        "object": "1b351010d21e375d04e243444b18d80150b3cf7f"
+      },
+      {
+        "path": ".manus-asset-history/objects/d0ed1f1e4a2a65ef0666157a8c4d85816cb7bbbe965e8838acdd35da3759035f",
+        "type": "file",
+        "mode": "100644",
+        "object": "f41edbdce1fc0a0dad72f4c8f5590fe5bb48ca3b"
+      },
+      {
+        "path": ".manus-asset-history/objects/d7530ad6abcc147eaccfed45f4197cde6a1622348ef75e8aa12713d05d8be820",
+        "type": "file",
+        "mode": "100644",
+        "object": "d8ede1eebd4ec74cfe4cece474f30d6ef4af44e7"
+      },
+      {
+        "path": ".manus-asset-history/objects/eff7b215a3f7700d9a0376d0ca7a562ea07acd21801bc1b6d9e651e9236d509a",
+        "type": "file",
+        "mode": "100644",
+        "object": "1a4148c48b1799cb937dc1993f859cf1d7999715"
       },
       {
         "path": ".manus-game-template.json",
@@ -40,7 +112,7 @@
         "path": "assets.lock.json",
         "type": "file",
         "mode": "100644",
-        "object": "6396d93dbb145979d60454db0cbdbef9bcacac09"
+        "object": "1782f20e3c05385658d8e8bdc12e76c4886f6462"
       },
       {
         "path": "assets/audio/announcer_tko.wav",
@@ -4407,7 +4479,7 @@
       {
         "path": "assets/fine_pixel/victory_guest/idle.png",
         "type": "managed",
-        "sha256": "sha256:63b16650b4b6dad9c3ba0860758c5a4d259bbf0acfa69fbc480b761b5ae7ca5e"
+        "sha256": "sha256:d0ed1f1e4a2a65ef0666157a8c4d85816cb7bbbe965e8838acdd35da3759035f"
       },
       {
         "path": "assets/fine_pixel/victory_guest/idle.png.import",
@@ -4418,7 +4490,7 @@
       {
         "path": "assets/fine_pixel/victory_guest/kiss.png",
         "type": "managed",
-        "sha256": "sha256:eff7b215a3f7700d9a0376d0ca7a562ea07acd21801bc1b6d9e651e9236d509a"
+        "sha256": "sha256:4bbf31fbf2920bac4f41e0b7ded6a42a846fad12983a96739e0d9ee8b1c64ba4"
       },
       {
         "path": "assets/fine_pixel/victory_guest/kiss.png.import",
@@ -4441,12 +4513,12 @@
         "path": "assets/fine_pixel/victory_guest/walk.animation.json",
         "type": "file",
         "mode": "100644",
-        "object": "4523b8176bcd01b80bd2ba6461549a8801e8fb55"
+        "object": "85dea9dd97154f87c68c4009fb9a02502dbe9b08"
       },
       {
         "path": "assets/fine_pixel/victory_guest/walk_01.png",
         "type": "managed",
-        "sha256": "sha256:d7530ad6abcc147eaccfed45f4197cde6a1622348ef75e8aa12713d05d8be820"
+        "sha256": "sha256:666ca08cc0208f15ba3c7f0681de470ce5869693b9fd82da9f3b3ca3f32e27f1"
       },
       {
         "path": "assets/fine_pixel/victory_guest/walk_01.png.import",
@@ -4457,13 +4529,35 @@
       {
         "path": "assets/fine_pixel/victory_guest/walk_02.png",
         "type": "managed",
-        "sha256": "sha256:44013fb6cb410d0929ab06994b078ac92adf04ae91dbe4011f3d40045402a03d"
+        "sha256": "sha256:1f395c8bed4c1b9dc7a68ada5741824b3d68cfc1762fccd7cc45d890765910f6"
       },
       {
         "path": "assets/fine_pixel/victory_guest/walk_02.png.import",
         "type": "file",
         "mode": "100644",
         "object": "4b542540c434886efd148c5efb8e49329fa80531"
+      },
+      {
+        "path": "assets/fine_pixel/victory_guest/walk_03.png",
+        "type": "managed",
+        "sha256": "sha256:968fd984a2358203904d6c59a880f99c343ef05913e92506ce530394bb0ab44c"
+      },
+      {
+        "path": "assets/fine_pixel/victory_guest/walk_03.png.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "6993f19db9d19d7c6349b520ee487d9a9a9c9494"
+      },
+      {
+        "path": "assets/fine_pixel/victory_guest/walk_04.png",
+        "type": "managed",
+        "sha256": "sha256:c177c1b98cb9cb0d58f5f44983e21c9d5f840e52ccaf7c75b1b2a6ef21b972bc"
+      },
+      {
+        "path": "assets/fine_pixel/victory_guest/walk_04.png.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "223ac28f007d23f7baf68eb232b07e6c043f4253"
       },
       {
         "path": "assets/share/favicon.png",
@@ -5262,7 +5356,7 @@
         "path": "scripts/game/fight_view.gd",
         "type": "file",
         "mode": "100644",
-        "object": "52aeb6d9b5ee36a7b4fce99b305fa00777d360fa"
+        "object": "6eb15aac2a4ec363a3c8a65695ab5b1d47babd77"
       },
       {
         "path": "scripts/game/fight_view.gd.uid",
@@ -5352,7 +5446,7 @@
         "path": "scripts/main_release.gd",
         "type": "file",
         "mode": "100644",
-        "object": "a7bd7769ea6f6a2963e3306ab4bbfd4ce169eccb"
+        "object": "e3f862b0bce177016d265f805bf56bb170a17d02"
       },
       {
         "path": "scripts/main_release.gd.uid",
@@ -5605,6 +5699,18 @@
         "type": "file",
         "mode": "100644",
         "object": "d832915d3ef1be17e9d225efbb52706455f8be62"
+      },
+      {
+        "path": "scripts/ui/victory_guest_view.gd",
+        "type": "file",
+        "mode": "100644",
+        "object": "0a0383d82645176aac5edb4c78a4f85210056195"
+      },
+      {
+        "path": "scripts/ui/victory_guest_view.gd.uid",
+        "type": "file",
+        "mode": "100644",
+        "object": "9b7aab03ff4f3a00e9613f31ded537d84a7485dc"
       },
       {
         "path": "server/Dockerfile",
@@ -5946,7 +6052,7 @@
         "path": "test/victory_kiss_option_test.gd",
         "type": "file",
         "mode": "100644",
-        "object": "f648005833c02d44798f2bcdf148cc4f8a1dc4b7"
+        "object": "ee4e7fadf2f801f209ee228f3c70d3484691821a"
       },
       {
         "path": "test/victory_kiss_option_test.gd.uid",
@@ -6605,7 +6711,7 @@
     ]
   },
   "build": {
-    "snapshotId": "sha256:5f9c5297a2ff70a312514ee9c92890bbc681912f207c62c1ff816426f7748b20",
+    "snapshotId": "sha256:de2b624010729c74df64d4e43803db7e0cb84f5e601ac1d8c16842407cafd299",
     "toolchain": {
       "engineVersion": "4.7.2.stable.official.ed1daf0bf",
       "engineDigest": "sha256:3fcb80f4fe794e3859360eb641d8c41d8ffe2c2e54ba1981e55a76851d5ed1f4",
@@ -6618,21 +6724,21 @@
     "profile": "release",
     "export": {
       "profile": "release",
-      "snapshotId": "sha256:5f9c5297a2ff70a312514ee9c92890bbc681912f207c62c1ff816426f7748b20",
+      "snapshotId": "sha256:de2b624010729c74df64d4e43803db7e0cb84f5e601ac1d8c16842407cafd299",
       "files": {
         "THIRD_PARTY_NOTICES.txt": "sha256:c729a77bf07eb9745b2d89c3ce4ead3357438366f41743d2755ae35f98509cf9",
         "index.apple-touch-icon.png": "sha256:e1b9a8ca8b89fd249f0a6ec6fb85faaff8624752c4c626962c3961f0d424e526",
         "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
         "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-        "index.html": "sha256:f29633d64f3082ca9d44784cf2fd6747b8aaa966187afb41a613f176f64bdcfb",
+        "index.html": "sha256:975feae0cd9c6e82e394f6b453e1e7e8f5e988da9cbee467a244ec5bc0e917f8",
         "index.icon.png": "sha256:86108d23c835f0a6983ad3161f615b255176422a03ec2ecdea6270dadd9022ee",
         "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
-        "index.pck": "sha256:ee01c514bd2dc68ba9609ed7c38668435c551962f0137980a4b2ce65ec0adb95",
+        "index.pck": "sha256:fec90050efe7f7aa2e74299b2c56096e90be79f53282ab891716101bd38b01fc",
         "index.png": "sha256:5743a648b82437e0e60db5e4aa08103cea96b01e110961082223c0e7fa819ebf",
         "index.wasm": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
         "open-source-licenses.html": "sha256:9215f5fdd50039a9b6f3d8f0271cbc21bbdf64b917fb118dd29c8a16b9974e00"
       },
-      "digest": "sha256:938d93dca8ec2595266cf746b8716d162f2e01be03cb48b4390df622ac566066"
+      "digest": "sha256:7f6eb239300dc7675b1ae13e33241350ff94890ae54efee7e3569a258abc0d71"
     }
   },
   "artifacts": {
@@ -6641,8 +6747,8 @@
       "sha256": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
     },
     "pck": {
-      "path": "/manus-storage/public/game/sha256/ee01c514bd2dc68ba9609ed7c38668435c551962f0137980a4b2ce65ec0adb95.pck",
-      "sha256": "sha256:ee01c514bd2dc68ba9609ed7c38668435c551962f0137980a4b2ce65ec0adb95"
+      "path": "/manus-storage/public/game/sha256/fec90050efe7f7aa2e74299b2c56096e90be79f53282ab891716101bd38b01fc.pck",
+      "sha256": "sha256:fec90050efe7f7aa2e74299b2c56096e90be79f53282ab891716101bd38b01fc"
     }
   },
   "files": {
@@ -6651,7 +6757,7 @@
     "index.apple-touch-icon.png": "sha256:e1b9a8ca8b89fd249f0a6ec6fb85faaff8624752c4c626962c3961f0d424e526",
     "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
     "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-    "index.html": "sha256:181b763705ed076335f14ba8d945efd6180df9f18228097956a0e915eea53385",
+    "index.html": "sha256:d4c37c434e2c6ff4e77e4b0e5f37d251fa53aed42460548034b7c3da01b1c935",
     "index.icon.png": "sha256:86108d23c835f0a6983ad3161f615b255176422a03ec2ecdea6270dadd9022ee",
     "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
     "index.png": "sha256:5743a648b82437e0e60db5e4aa08103cea96b01e110961082223c0e7fa819ebf",
