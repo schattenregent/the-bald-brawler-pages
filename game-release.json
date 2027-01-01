@@ -4,7 +4,7 @@
   "engineVersion": "4.7.2.stable.official.ed1daf0bf",
   "inputs": {
     "objectFormat": "sha1",
-    "tree": "b1504eb96d4e42461a74c51632b9af34ee43b957",
+    "tree": "893510a4d007ff939ef32a61b06a44903761dd84",
     "entries": [
       {
         "path": ".gitignore",
@@ -40,7 +40,7 @@
         "path": "assets.lock.json",
         "type": "file",
         "mode": "100644",
-        "object": "b6175e0b139f80aa8fd40a7a9741ef30d73b8baf"
+        "object": "6396d93dbb145979d60454db0cbdbef9bcacac09"
       },
       {
         "path": "assets/audio/announcer_tko.wav",
@@ -294,6 +294,28 @@
         "type": "file",
         "mode": "100644",
         "object": "d61176ee2f6ebae34003cb4d539a6867f598a26f"
+      },
+      {
+        "path": "assets/audio/victory_cheer.mp3",
+        "type": "managed",
+        "sha256": "sha256:561851390ed3306c4a36af8447f579eaa553e607b2bd4eded29060fc1e73aa54"
+      },
+      {
+        "path": "assets/audio/victory_cheer.mp3.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "903e1b178486a7ef6c5e78fcfce08573c564f514"
+      },
+      {
+        "path": "assets/audio/victory_kiss.mp3",
+        "type": "managed",
+        "sha256": "sha256:388da170793266b95af4342ca832a9d10842d49fb836f89463d4270e5ee1fca7"
+      },
+      {
+        "path": "assets/audio/victory_kiss.mp3.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "88b2ac750a128f5555a4ca95cb7f8451fbd5b92f"
       },
       {
         "path": "assets/audio/voice/bilingual/de/count_1.ogg",
@@ -1504,6 +1526,34 @@
         "type": "file",
         "mode": "100644",
         "object": "bfcae8cd0ca914ea02e538e4f0f1a10691f9501f"
+      },
+      {
+        "path": "assets/fine_pixel/ko_victory/player.animation.json",
+        "type": "file",
+        "mode": "100644",
+        "object": "c270c4e1555ba239839954b744cc94653676db23"
+      },
+      {
+        "path": "assets/fine_pixel/ko_victory/player_01.png",
+        "type": "managed",
+        "sha256": "sha256:188b7f45324b561409e7f7cc42f57e2d2a9239ed1a5e091e3c5fc24bd6e35a6e"
+      },
+      {
+        "path": "assets/fine_pixel/ko_victory/player_01.png.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "b6f01dfc26d31c9206845e1709ee5900cff3f481"
+      },
+      {
+        "path": "assets/fine_pixel/ko_victory/player_02.png",
+        "type": "managed",
+        "sha256": "sha256:798c0a0bfca46be1c2da9108519b5ec20eabd0c1a685716167a82258e9b9aeaf"
+      },
+      {
+        "path": "assets/fine_pixel/ko_victory/player_02.png.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "eef4ac3bd2b69cfec0b28b5abb59b2b2f46b527b"
       },
       {
         "path": "assets/fine_pixel/madame_mistral.png",
@@ -4377,6 +4427,17 @@
         "object": "9e24554173999e2f88301ace8a586e11d111218c"
       },
       {
+        "path": "assets/fine_pixel/victory_guest/kiss_heart.png",
+        "type": "managed",
+        "sha256": "sha256:b82e3ca6260ca6bc089bff6b2c66410e830eba723537787d785ad8941c73d50c"
+      },
+      {
+        "path": "assets/fine_pixel/victory_guest/kiss_heart.png.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "a82ff4d51bd393541adfa8cb7af1f9acbcfb501c"
+      },
+      {
         "path": "assets/fine_pixel/victory_guest/walk.animation.json",
         "type": "file",
         "mode": "100644",
@@ -4703,7 +4764,7 @@
         "path": "autoload/audio_director.gd",
         "type": "file",
         "mode": "100644",
-        "object": "4d64f803bbe5955bf5135f22ad78a19db044ff25"
+        "object": "c9ea0988629cca2bd35ae0ac698fa5bfd5351582"
       },
       {
         "path": "autoload/audio_director.gd.uid",
@@ -5201,7 +5262,7 @@
         "path": "scripts/game/fight_view.gd",
         "type": "file",
         "mode": "100644",
-        "object": "204b3e246b0d56f977266225f44e803568540516"
+        "object": "9906ba4a5280229f47259f430dd09b6150a67fa2"
       },
       {
         "path": "scripts/game/fight_view.gd.uid",
@@ -5291,7 +5352,7 @@
         "path": "scripts/main_release.gd",
         "type": "file",
         "mode": "100644",
-        "object": "f8097a6d42f4836adb2a8b4ea146b6f6c7de8cc9"
+        "object": "ab81e9c3775fa50f77db810bbea80775b5fccf3d"
       },
       {
         "path": "scripts/main_release.gd.uid",
@@ -5747,7 +5808,7 @@
         "path": "test/audio_regression.gd",
         "type": "file",
         "mode": "100644",
-        "object": "9512477e295ed443472043de0ab1e623963b8787"
+        "object": "f8d690a4b733c9db7f7b11cac22959ecd1098857"
       },
       {
         "path": "test/audio_regression.gd.uid",
@@ -6532,7 +6593,7 @@
     ]
   },
   "build": {
-    "snapshotId": "sha256:2699a7bc360b70e4dc8d20e90496605585f7718c4a2882c268990491559a2ccb",
+    "snapshotId": "sha256:0c9bc2be2d596eca19d9a9324b23dae6c077f8eeaf2e2a0cb5178d7c9c20221c",
     "toolchain": {
       "engineVersion": "4.7.2.stable.official.ed1daf0bf",
       "engineDigest": "sha256:3fcb80f4fe794e3859360eb641d8c41d8ffe2c2e54ba1981e55a76851d5ed1f4",
@@ -6545,21 +6606,21 @@
     "profile": "release",
     "export": {
       "profile": "release",
-      "snapshotId": "sha256:2699a7bc360b70e4dc8d20e90496605585f7718c4a2882c268990491559a2ccb",
+      "snapshotId": "sha256:0c9bc2be2d596eca19d9a9324b23dae6c077f8eeaf2e2a0cb5178d7c9c20221c",
       "files": {
         "THIRD_PARTY_NOTICES.txt": "sha256:c729a77bf07eb9745b2d89c3ce4ead3357438366f41743d2755ae35f98509cf9",
         "index.apple-touch-icon.png": "sha256:e1b9a8ca8b89fd249f0a6ec6fb85faaff8624752c4c626962c3961f0d424e526",
         "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
         "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-        "index.html": "sha256:af88769227602adb562ee03a87e5261783a2e1326e6bb37fe4ec7c2d3679e70b",
+        "index.html": "sha256:76249e90db2e815b2e31fc752c2a315964b6138c4626a0b5a18a37c94fa26900",
         "index.icon.png": "sha256:86108d23c835f0a6983ad3161f615b255176422a03ec2ecdea6270dadd9022ee",
         "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
-        "index.pck": "sha256:6c19a60748eed841dc87874fdcd8deb9d577b4e2bf8b7c5190a8c44e2e6183c2",
+        "index.pck": "sha256:82de5794de453ec588c7b48f758404f25ab3e3052605feb664eac084ce87a361",
         "index.png": "sha256:5743a648b82437e0e60db5e4aa08103cea96b01e110961082223c0e7fa819ebf",
         "index.wasm": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
         "open-source-licenses.html": "sha256:9215f5fdd50039a9b6f3d8f0271cbc21bbdf64b917fb118dd29c8a16b9974e00"
       },
-      "digest": "sha256:95aa3b0d46615d1acf55d2f0c9ad27e1cd601021bb79bd627f44b98b5f7172f3"
+      "digest": "sha256:afa28620e7c294ad8f1faaaed7fce2e425b7f00962e2b2abf542bb71abcf5c49"
     }
   },
   "artifacts": {
@@ -6568,8 +6629,8 @@
       "sha256": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
     },
     "pck": {
-      "path": "/manus-storage/public/game/sha256/6c19a60748eed841dc87874fdcd8deb9d577b4e2bf8b7c5190a8c44e2e6183c2.pck",
-      "sha256": "sha256:6c19a60748eed841dc87874fdcd8deb9d577b4e2bf8b7c5190a8c44e2e6183c2"
+      "path": "/manus-storage/public/game/sha256/82de5794de453ec588c7b48f758404f25ab3e3052605feb664eac084ce87a361.pck",
+      "sha256": "sha256:82de5794de453ec588c7b48f758404f25ab3e3052605feb664eac084ce87a361"
     }
   },
   "files": {
@@ -6578,7 +6639,7 @@
     "index.apple-touch-icon.png": "sha256:e1b9a8ca8b89fd249f0a6ec6fb85faaff8624752c4c626962c3961f0d424e526",
     "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
     "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-    "index.html": "sha256:98fd80bb3c4f847822edb7ed5587aee592d9b72913ae0635578fff50b5addd91",
+    "index.html": "sha256:454fcf304663644a0af45422261e07c9b1914ab8b21003eacc76a10057dfe3ba",
     "index.icon.png": "sha256:86108d23c835f0a6983ad3161f615b255176422a03ec2ecdea6270dadd9022ee",
     "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
     "index.png": "sha256:5743a648b82437e0e60db5e4aa08103cea96b01e110961082223c0e7fa819ebf",
